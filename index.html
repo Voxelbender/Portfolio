@@ -36,12 +36,15 @@ img{display:block;max-width:100%;height:auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .cover>.hero{position:absolute;z-index:0;right:0;bottom:0;height:100%;width:min(56%,100svh);pointer-events:none}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 22%);mask-composite:intersect}
-@media (min-width:901px){.scroll{display:none}.claim{max-width:52%}.lede{max-width:min(52ch,48vw)}}
+@media (min-width:901px){.scroll{display:none}.head{max-width:52%}.lede{max-width:min(52ch,48vw)}}
 .avatar{display:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}
-.logo{--lw:clamp(190px,24vw,380px);width:var(--lw);margin-left:calc(var(--lw) * -.0292);height:auto;color:#fff;display:block}
+.logo{--lw:clamp(220px,30vw,460px);width:var(--lw);margin-left:calc(var(--lw) * -.0292);height:auto;color:#fff;display:block}
 .role{margin:14px 0 0;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:400}
-.claim{font:400 clamp(30px,4.5vw,76px)/1.1 var(--serif);letter-spacing:-.015em;margin:0}
-.claim em{font-style:italic;color:#0a0a0b;background:var(--lime);padding:.02em .14em .06em;margin-left:-.06em;display:inline-block;margin-top:.12em;line-height:1}
+.claim{font:400 clamp(19px,1.9vw,30px)/1.3 var(--serif);color:#cfcfd3;margin:0}
+.claim em{font-style:italic;color:#fff}
+.pf{margin:clamp(14px,1.6vw,24px) 0 0;font:400 clamp(54px,9vw,156px)/1 var(--serif);letter-spacing:-.02em}
+.pf span{display:inline-block;background:var(--lime);color:#0a0a0b;padding:.04em .16em .1em;margin-left:-.06em}
+.joke{margin:12px 0 0;color:var(--mute);font-size:clamp(13px,1vw,15px)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
 .lede{max-width:52ch;margin:0;color:#cfcfd3;font-size:clamp(17px,1.35vw,20px)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -195,7 +198,11 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
     </div>
     <p class="role">Creative &amp; Design Director · Dubai</p>
   </div>
-  <h1 class="claim">Every mess has a structure.<br><em>I find it.</em></h1>
+  <div class="head">
+    <p class="claim">Every mess has a structure. <em>I find it.</em></p>
+    <h1 class="pf"><span>Portfolio</span></h1>
+    <p class="joke">(So you don’t have to download a ~400&nbsp;MB PDF.)</p>
+  </div>
   <div class="intro">
     <div>
       <p class="lede">12+ years building ideas, and the teams that make them, in the UAE: at Leo Burnett, at IMPACT BBDO, and in-house at CodeCube, where I built the creative function into a team of eleven. I still design.</p>
