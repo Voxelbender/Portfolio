@@ -31,7 +31,7 @@ img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 
 /* cover */
-.cover{position:relative;overflow:hidden;min-height:92svh;padding:calc(var(--pad) * 1.1) var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.cover{position:relative;overflow:hidden;min-height:calc(100svh - 112px);padding:calc(var(--pad) * 1.1) var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
 .cover>*{position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .cover>.hero{position:absolute;z-index:0;right:0;bottom:0;height:100%;width:min(56%,100svh);pointer-events:none}
@@ -42,12 +42,12 @@ img{display:block;max-width:100%;height:auto}
 .role{margin:14px 0 0;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:400}
 .claim{font:400 clamp(19px,1.9vw,30px)/1.3 var(--serif);color:#cfcfd3;margin:0}
 .claim em{font-style:italic;color:#fff}
-.pf{margin:clamp(14px,1.6vw,24px) 0 0;font:400 clamp(54px,9vw,156px)/1 var(--serif);letter-spacing:-.02em}
-.pf span{display:inline-block;background:var(--lime);color:#0a0a0b;padding:.04em .16em .1em;margin-left:-.06em}
-.joke{margin:12px 0 0;color:var(--mute);font-size:clamp(13px,1vw,15px)}
+.pf{margin:0;font:400 clamp(54px,9vw,156px)/1 var(--serif);letter-spacing:-.02em}
+.pf span{display:inline-block;background:var(--lime);color:#0a0a0b;padding:.04em .16em .1em;margin-left:0}
+.joke{margin:12px 0 clamp(28px,3vw,44px);color:var(--mute);font-size:clamp(13px,1vw,15px)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
-.lede{max-width:52ch;margin:0;color:#cfcfd3;font-size:clamp(17px,1.35vw,20px)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.lede{max-width:52ch;margin:clamp(18px,2vw,28px) 0 0;color:#cfcfd3;font-size:clamp(17px,1.35vw,20px)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:0}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid #2c2c31;border-radius:999px;text-decoration:none;font-size:15px;font-weight:400;transition:border-color .2s,background .2s}
 .btn:hover{border-color:#5a5a60}
 .btn.pri{background:#fff;color:#000;border-color:#fff}
@@ -200,12 +200,12 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
   </div>
   <div class="head">
     <p class="claim">Every mess has a structure. <em>I find it.</em></p>
-    <h1 class="pf"><span>Portfolio</span></h1>
-    <p class="joke">(So you don’t have to download a ~400&nbsp;MB PDF.)</p>
+    <p class="lede">12+ years building ideas, and the teams that make them, in the UAE: at Leo Burnett, at IMPACT BBDO, and in-house at CodeCube, where I built the creative function into a team of eleven. I still design.</p>
   </div>
   <div class="intro">
     <div>
-      <p class="lede">12+ years building ideas, and the teams that make them, in the UAE: at Leo Burnett, at IMPACT BBDO, and in-house at CodeCube, where I built the creative function into a team of eleven. I still design.</p>
+      <h1 class="pf"><span>Portfolio</span></h1>
+      <p class="joke">(So you don’t have to download a ~400&nbsp;MB PDF.)</p>
       <div class="links">
         <a class="btn pri" href="Valerii_Ilnitskii_CV.pdf" download>Download CV</a>
         <a class="btn" href="https://www.linkedin.com/in/valerii-ilnitskii/" target="_blank" rel="noopener">LinkedIn</a>
