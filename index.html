@@ -33,6 +33,8 @@ a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 ::selection{background:var(--lime);color:#000}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+/* after a click or tap no ring appears, not even when Escape closes a view; Tab brings it back */
+.quiet :focus-visible{outline:0}
 [tabindex="-1"]:focus{outline:0}
 
 /* cover */
@@ -193,7 +195,7 @@ img{display:block;max-width:100%;height:auto}
 .chip.on{color:#000;background:#fff;border-color:#fff}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .card{text-decoration:none;display:block}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion:no-preference){
 .card .frame,.tile .frame{position:relative}
 .card .frame::before,.card .frame::after,.tile .frame::before,.tile .frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .25s ease-out;
   background-size:4px 4px;-webkit-mask-image:radial-gradient(ellipse var(--wx,34%) var(--wy,58%) at var(--wcx,62%) var(--wcy,66%),transparent 70%,rgba(0,0,0,.25) 78%,#000 86%,#000 89%,rgba(0,0,0,.3) 94%,transparent 100%);mask-image:radial-gradient(ellipse var(--wx,34%) var(--wy,58%) at var(--wcx,62%) var(--wcy,66%),transparent 70%,rgba(0,0,0,.25) 78%,#000 86%,#000 89%,rgba(0,0,0,.3) 94%,transparent 100%);
@@ -203,7 +205,9 @@ img{display:block;max-width:100%;height:auto}
 .card .frame::after,.tile .frame::after{background-image:radial-gradient(circle,rgba(231,255,0,.9) 0 .7px,transparent 1.2px);background-position:2px 2px}
 /* the wave runs off the card for its first third of a second, so it starts from there: dots show at once;
    when the pointer leaves, the running wave fades instead of being cut */
-:is(.card,.tile):hover .frame::before,:is(.card,.tile):hover .frame::after{opacity:1;transition:none}
+@media (hover:hover) and (pointer:fine){:is(.card,.tile):hover .frame::before,:is(.card,.tile):hover .frame::after,:is(.card,.tile):hover .edge{opacity:1;transition:none}}
+/* the work just closed: the same pass once, by itself */
+.seen .frame::before,.seen .frame::after,.seen .edge{opacity:1;transition:none}
 .wave .frame::before{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) -.32s both}
 .wave .frame::after{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) -.16s both}
 /* 1 px outline: a border lit by a slanted band of light that crosses the card from bottom right to top left, against the wave
@@ -211,7 +215,6 @@ img{display:block;max-width:100%;height:auto}
 .edge{position:absolute;inset:0;z-index:2;border:1px solid transparent;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease-out;
   background:linear-gradient(to top left,transparent 34.8%,var(--lime) 46%,#fff 50%,#fff 54.2%,transparent 54.7%) 0 0/310% 310% no-repeat border-box;
   -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
-:is(.card,.tile):hover .edge{opacity:1;transition:none}
 .wave .edge{animation:edge 1.3s cubic-bezier(.4,0,.3,1) -.32s both}
 @keyframes edge{to{background-position:100% 100%}}
 @keyframes pxw{0%{-webkit-mask-position:66% 66%;mask-position:66% 66%}100%{-webkit-mask-position:6% 6%;mask-position:6% 6%}}
@@ -301,12 +304,15 @@ dd{margin:0;line-height:1.62;color:#d6d6da}
 .empty{color:var(--mute)}
 dialog.ax{margin:0;padding:0;border:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog.ax::backdrop{background:rgba(0,0,0,.85)}
-.ax-in{display:grid;grid-template-columns:minmax(260px,28%) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);padding:clamp(56px,6vw,88px) var(--pad) var(--pad)}
+.ax-in{display:grid;grid-template-columns:minmax(260px,28%) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);padding:clamp(80px,6vw,88px) var(--pad) var(--pad)}
 .ax-text h2{margin:0 0 12px;font-weight:400}
 .ax-text h2 .cl{display:block;font:500 var(--t-sm)/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .ax-text h2 .ti{display:block;font:400 var(--t-h)/1.15 var(--serif)}
 .ax-text .meta{margin-bottom:20px}
-.ax .x{position:fixed;top:12px;right:14px;z-index:2;background:rgba(20,20,22,.8);color:#fff;border:1px solid #2c2c31;border-radius:999px;width:44px;height:44px;font:300 22px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.ax .x,.ax .bk,.lb .x,.lb .bk{position:fixed;top:12px;z-index:2;height:44px;border-radius:999px;cursor:pointer;display:grid;place-items:center}
+.ax .x,.lb .x{right:14px;width:44px;background:var(--lime);color:#0a0a0b;border:1px solid var(--lime);font:400 20px/1 var(--sans)}
+.ax .bk,.lb .bk{left:14px;width:auto;padding:0 20px;background:rgba(14,14,16,.92);color:#fff;border:1px solid #3a3a40;font:400 var(--t-copy)/1 var(--sans)}
+@media (hover:hover){.ax .x:hover,.lb .x:hover{background:#f1ff66;border-color:#f1ff66}.ax .bk:hover,.lb .bk:hover{border-color:#8e8e94}}
 
 /* rail: the one signature move */
 .rail{position:fixed;right:var(--pad);white-space:nowrap;bottom:22px;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 14px 10px 16px;background:rgba(10,10,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #26262b;border-radius:999px;font-size:var(--t-sm);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s,transform .35s}
@@ -320,20 +326,36 @@ dialog.ax::backdrop{background:rgba(0,0,0,.85)}
 .rail a:hover{color:#fff}
 .rail.up>:not(.ru){display:none!important}.rail.up{background:var(--lime);border-color:var(--lime);padding:12px 22px}.rail.up a{border-left:0;padding-left:0;color:#0a0a0b;font-weight:500}.rail.up a:hover{color:#0a0a0b}.rail.up:hover{background:#f1ff66}
 
-/* closing */
-.end{border-top:1px solid var(--line);padding:clamp(72px,10vw,160px) var(--pad) 104px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px 64px;align-items:end}
-.end h2{font:400 var(--t-h)/1.15 var(--serif);margin:0 0 28px;max-width:16ch}
-.end h2 em{color:var(--mute)}
-.fine{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--dim);font-size:var(--t-sm);border-top:1px solid var(--line);padding-top:22px;margin-top:24px}
+/* closing: the conclusion, the brand strip, the invitation */
+.end{border-top:1px solid var(--line);padding:clamp(72px,9vw,144px) var(--pad) 104px}
+.end h2{font:400 var(--t-h)/1.15 var(--serif);margin:0}
+.end h2 em{display:block;color:var(--mute)}
+.steps{list-style:none;margin:clamp(36px,3.6vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,64px);font-size:var(--t-copy);line-height:1.45;color:#d6d6da;font-weight:400}
+.steps li{text-wrap:pretty;border-top:1px solid #3a3a40;padding-top:20px}
+.steps b{display:block;color:#fff;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:var(--t-sm);margin-bottom:8px}
+.steps li:nth-child(1) b{color:var(--blue)}.steps li:nth-child(2) b{color:var(--pink)}.steps li:nth-child(3) b,.e-t p em{color:var(--lime);font-style:normal}
+.e-t p{max-width:58ch;text-wrap:balance;margin:clamp(36px,3.4vw,56px) 0 0;font:400 var(--t-sub)/1.4 var(--serif);color:#fff}
+.e-c{margin-top:clamp(72px,8vw,128px)}.e-c .links{margin-top:32px}
+.b-l{margin:0;text-wrap:balance;color:#b8b8be;font-size:var(--t-copy);line-height:1.5}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--dim);font-size:var(--t-sm);border-top:1px solid var(--line);padding-top:22px;margin-top:clamp(56px,5vw,80px)}
+/* one SVG twice, moving left to right without a seam: full strength in the middle of the page, a tenth at the edges */
+.bs{overflow:hidden;margin:clamp(56px,6vw,96px) calc(var(--pad)*-1) clamp(28px,3vw,44px);--bm:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.24) 17%,rgba(0,0,0,.72) 36%,#000 50%,rgba(0,0,0,.72) 64%,rgba(0,0,0,.24) 83%,rgba(0,0,0,.1));-webkit-mask-image:var(--bm);mask-image:var(--bm)}
+.bs-t{display:flex;width:max-content;animation:bs 160s linear infinite;will-change:transform}
+.bs img{display:block;height:clamp(54px,4.7vw,72px);width:auto;flex:none}
+.bs.off .bs-t{animation-play-state:paused}
+@media (hover:hover){.bs:hover .bs-t{animation-play-state:paused}}
+@media (max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:20px}.steps li{padding-top:16px}}
+@keyframes bs{from{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bs{overflow-x:auto}.bs-t{animation:none}.bs img+img{display:none}}
 
 /* lightbox */
 dialog.lb{margin:0;padding:0;border:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:rgba(5,5,6,.97);color:#fff}
 dialog.lb::backdrop{background:rgba(0,0,0,.9)}
-.lb-img{position:absolute;inset:56px 64px;display:flex;align-items:center;justify-content:center}
+.lb-img{position:absolute;inset:68px 64px 56px;display:flex;align-items:center;justify-content:center}
 .lb-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .lb button{position:absolute;background:rgba(20,20,22,.7);color:#fff;border:1px solid #2c2c31;border-radius:999px;width:44px;height:44px;font:300 22px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
-.lb .x{top:10px;right:12px}.lb .pv{left:12px;top:50%;transform:translateY(-50%)}.lb .nx{right:12px;top:50%;transform:translateY(-50%)}
-.lb .ct{position:absolute;top:22px;left:20px;font-size:var(--t-sm);color:var(--mute);letter-spacing:.08em}
+.lb .pv{left:12px;top:50%;transform:translateY(-50%)}.lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+.lb .ct{position:absolute;top:25px;left:50%;transform:translateX(-50%);font-size:var(--t-sm);color:var(--mute);letter-spacing:.08em}
 
 @media (max-width:1200px){.agrid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){
@@ -357,7 +379,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
   .rail.show{transform:translate(-50%,0)}
   .sw-d{right:5px;bottom:5px;gap:3px;padding:3px 4px}.sw-d i{width:4px;height:4px}
   .rail .bar,.rail.op .rn,.rail .rx span{display:none}
-  .lb-img{inset:56px 8px}
+  .lb-img{inset:68px 8px 56px}
   .lb .pv,.lb .nx{top:auto;bottom:16px;transform:none}
   .end h2{max-width:none}
 }
@@ -877,7 +899,7 @@ dt .ic{color:#cfcfd3}
   <template><div class="ax-text">
     <h2><span class="cl">Gillette Venus</span><span class="ti">Shave It Off</span></h2>
     <p class="meta">Visual concepts · At IMPACT BBDO</p>
-    <dl><div class="f f-brief"><dt><svg class="ic" width="16.5" height="20" aria-hidden="true"><use href="#i-brief"/></svg>Brief</dt><dd>Visual concepts for Gillette Venus: shave off what people tell women to be.</dd></div><div class="f f-role"><dt><svg class="ic" width="22.05" height="20" aria-hidden="true"><use href="#i-role"/></svg>My role</dt><dd>Visual concept development, static and animated, within the agency team.</dd></div><div class="f f-did"><dt><svg class="ic" width="22.15" height="20" aria-hidden="true"><use href="#i-did"/></svg>What I did</dt><dd>Developed the static and animated visual concepts.</dd></div></dl>
+    <dl><div class="f f-brief"><dt><svg class="ic" width="16.5" height="20" aria-hidden="true"><use href="#i-brief"/></svg>Brief</dt><dd>Visual concepts for Gillette Venus: shave off what people tell women to be.</dd></div><div class="f f-role"><dt><svg class="ic" width="22.05" height="20" aria-hidden="true"><use href="#i-role"/></svg>My role</dt><dd>Visual concept development, static and animated, within the agency team, together with creative director Priyaa Naidoo (copy).</dd></div><div class="f f-did"><dt><svg class="ic" width="22.15" height="20" aria-hidden="true"><use href="#i-did"/></svg>What I did</dt><dd>Developed the static and animated visual concepts.</dd></div></dl>
   </div><div class="media"><div class="row n1 hero" style="--s:1.7778;--n:1;--mw:2000px"><figure class="sw" style="--r:1.7778" tabindex="0" role="button" aria-label="4 versions, open"><img src="img/z22-1-800.webp" srcset="img/z22-1-800.webp 800w, img/z22-1-1600.webp 1600w, img/z22-1-2400.webp 2000w" sizes="(max-width: 900px) 100vw, 80vw" width="800" height="450" loading="lazy" decoding="async" alt="" class="" data-full="img/z22-1-2400.webp"><img src="img/z22-2-800.webp" srcset="img/z22-2-800.webp 800w, img/z22-2-1600.webp 1600w, img/z22-2-2400.webp 2000w" sizes="(max-width: 900px) 100vw, 80vw" width="800" height="450" loading="lazy" decoding="async" alt="" class="" data-full="img/z22-2-2400.webp"><img src="img/z22-3-800.webp" srcset="img/z22-3-800.webp 800w, img/z22-3-1600.webp 1600w, img/z22-3-2400.webp 2000w" sizes="(max-width: 900px) 100vw, 80vw" width="800" height="450" loading="lazy" decoding="async" alt="" class="" data-full="img/z22-3-2400.webp"><img src="img/z22-4-800.webp" srcset="img/z22-4-800.webp 800w, img/z22-4-1600.webp 1600w, img/z22-4-2400.webp 2000w" sizes="(max-width: 900px) 100vw, 80vw" width="800" height="450" loading="lazy" decoding="async" alt="" class="" data-full="img/z22-4-2400.webp"><span class="sw-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></figure></div></div></template>
 </a>
 <a class="tile" href="#vox-cinemas" id="vox-cinemas" data-lens="experiential-ar 3d-cgi">
@@ -958,8 +980,19 @@ dt .ic{color:#cfcfd3}
 </main>
 
 <footer class="end">
-  <div>
-    <h2>If you’ve made it this far, <em>you’ve seen about 30% of what I do.</em></h2>
+  <div class="e-t">
+    <h2>Different crafts. <em>One way of thinking.</em></h2>
+    <ul class="steps">
+      <li><b>Craft</b><span>It started here: learning how things are made, by hand, one tool after another.</span></li>
+      <li><b>Ideas</b><span>Then the idea moved to the front. How to draw it matters. What it changes for the brand and the business matters more.</span></li>
+      <li><b>People</b><span>No idea gets made alone. I build the team and speak its languages, from design to code (the engineering degree helped), and keep the whole picture in view: strategy, resources, time.</span></li>
+    </ul>
+    <p>I don’t know everything, and I never will. That’s why I keep learning, and why I work with <em>people I respect.</em></p>
+  </div>
+  <div class="bs" role="img" aria-label="Samsung, Mercedes-Benz, Government of Dubai, Adobe, McDonald’s, Ferrero Rocher, adidas, Sony, UNDP, ABSOLUT, Huawei, RTA, Tim Hortons, LG, ADCB, Ford, PepsiCo, Meraas, Expo 2020 Dubai, GMC, Sadia, Xiaomi, London Dairy, Accor, OSN, Doctors Without Borders, Dubai, BEEAH, Jotun"><div class="bs-t"><img src="img/brands.svg" width="4911" height="64" loading="lazy" decoding="async" alt=""><img src="img/brands.svg" width="4911" height="64" loading="lazy" decoding="async" alt="" aria-hidden="true"></div></div>
+  <p class="b-l">Governments, global brands. Each had its own voice. My job was to find it.</p>
+  <div class="e-t e-c">
+    <h2>Bring me a good mess. <em>We’ll find its structure together.</em></h2>
     <div class="links">
       <a class="btn pri" href="Valerii_Ilnitskii_CV.pdf" download>Download CV</a>
       <a class="btn" href="https://www.linkedin.com/in/valerii-ilnitskii/" target="_blank" rel="noopener">LinkedIn</a>
@@ -972,12 +1005,13 @@ dt .ic{color:#cfcfd3}
 <nav class="dots" aria-label="Jump to a project"><a href="#samsung" data-for="samsung"><span>01 Samsung</span></a><a href="#adidas-own-your-stripes" data-for="adidas-own-your-stripes"><span>02 adidas</span></a><a href="#tim-hortons" data-for="tim-hortons"><span>03 Tim Hortons</span></a><a href="#adcb-accor" data-for="adcb-accor"><span>04 ADCB × Accor</span></a><a href="#adobe-media-encoder" data-for="adobe-media-encoder"><span>05 Adobe</span></a><a href="#absolut" data-for="absolut"><span>06 ABSOLUT</span></a><a href="#tic-tac-coca-cola" data-for="tic-tac-coca-cola"><span>07 Ferrero · Tic Tac × Coca-Cola</span></a><a href="#beeah" data-for="beeah"><span>08 BEEAH Group</span></a><a href="#mccafe" data-for="mccafe"><span>09 McDonald’s · McCafé</span></a><a href="#expo-2020-logo" data-for="expo-2020-logo"><span>10 Expo 2020 Dubai</span></a><a href="#mcdonalds-happy-chill-box" data-for="mcdonalds-happy-chill-box"><span>11 McDonald’s</span></a><a href="#knowledge-project" data-for="knowledge-project"><span>12 UNDP × MBRF</span></a><a href="#adidas-parley" data-for="adidas-parley"><span>13 adidas × Parley</span></a><a href="#ford-raptor" data-for="ford-raptor"><span>14 Ford</span></a><a href="#rta-nol" data-for="rta-nol"><span>15 RTA Dubai</span></a></nav>
 <nav class="rail" aria-label="Current project"><button class="rp" type="button" aria-label="Previous project">‹</button><span class="rn">01</span><span class="rc"></span><button class="rnx" type="button" aria-label="Next project">›</button><span class="bar"><i></i></span><button class="rx" type="button" aria-label="Close the case"><span>Close </span>✕</button><a class="ra" href="#archive">Archive ↓</a><a class="ru" href="#work">Index ↑</a></nav>
 
-<dialog class="ax" aria-label="Project"><button class="x" aria-label="Close">✕</button><div class="ax-in" tabindex="-1" autofocus></div></dialog>
+<dialog class="ax" aria-label="Project"><button class="bk" type="button">← Back</button><button class="x" type="button" aria-label="Close">✕</button><div class="ax-in" tabindex="-1" autofocus></div></dialog>
 
 <dialog class="lb" aria-label="Image viewer">
   <div class="lb-img" tabindex="-1" autofocus><img alt=""></div>
   <span class="ct"></span>
-  <button class="x" aria-label="Close">✕</button>
+  <button class="bk" type="button">← Back</button>
+  <button class="x" type="button" aria-label="Close">✕</button>
   <button class="pv" aria-label="Previous">‹</button>
   <button class="nx" aria-label="Next">›</button>
 </dialog>
@@ -1060,9 +1094,18 @@ $('.rx',rail).onclick=()=>{if(curCase)setOpen(curCase,false,true)};
 function step(d){const i=curCase?cases.indexOf(curCase):-1;const t=cases[Math.max(0,Math.min(cases.length-1,i+d))];if(t)t.scrollIntoView({block:'start'});}
 $('.rp',rail).onclick=()=>step(-1);$('.rnx',rail).onclick=()=>step(1);
 // hover wave and outline: one pass, restart on every entry, fade on leave
-if(!rm&&matchMedia('(hover:hover) and (pointer:fine)').matches)[...cards,...tiles].forEach(c=>{let t=0;$('.frame',c).insertAdjacentHTML('beforeend','<i class="edge"></i>');
-  c.addEventListener('pointerenter',()=>{clearTimeout(t);c.classList.remove('wave');void c.offsetWidth;c.classList.add('wave')});
-  c.addEventListener('pointerleave',()=>{t=setTimeout(()=>c.classList.remove('wave'),300)})});
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function wave(c){c._t=performance.now();c.classList.remove('wave');void c.offsetWidth;c.classList.add('wave')}
+const waving=c=>performance.now()-(c._t||-1e4)<1300;
+if(!rm)[...cards,...tiles].forEach(c=>{$('.frame',c).insertAdjacentHTML('beforeend','<i class="edge"></i>');if(!fine)return;
+  c.addEventListener('pointerenter',()=>{clearTimeout(c._o);if(!(c.classList.contains('seen')&&waving(c)))wave(c)});
+  c.addEventListener('pointerleave',()=>{if(!c.classList.contains('seen'))c._o=setTimeout(()=>c.classList.remove('wave'),300)})});
+// back from a work: its tile plays the same wave once, unless the pointer resting on it has just started one
+function seen(c){if(rm||!c)return;setTimeout(()=>{if(waving(c))return;c.classList.add('seen');wave(c);
+  setTimeout(()=>{c.classList.remove('seen');if(!c.matches(':hover'))c._o=setTimeout(()=>c.classList.remove('wave'),300)},1300)},200)}
+const html=document.documentElement;
+addEventListener('pointerdown',()=>html.classList.add("quiet"),true);
+addEventListener('keydown',e=>{if(e.key==="Tab")html.classList.remove('quiet')},true);
 // a card from the grid opens its case expanded: the reader already chose it
 cards.forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.classList.contains('case'))setOpen(t,true,false)}));
 // the address bar always stays the plain portfolio address: every link opens at the top
@@ -1093,7 +1136,7 @@ function initSw(root){$$('.sw',root).forEach(f=>{const im=$$('img',f),dt=$$('.sw
   f._run=(first,each)=>{clearTimeout(t);t=setTimeout(function next(){if(!f.isConnected)return;go((k+1)%n);if(touch||n>2)t=setTimeout(next,each)},first)};
   if(touch){if(!rm)sio.observe(f)}
   else{f.addEventListener('pointerenter',()=>f._run(60,1800));f.addEventListener('pointerleave',()=>f._stop(true))}
-  f.addEventListener('focus',()=>{if(f.matches(':focus-visible'))f._run(60,1800)});f.addEventListener('blur',()=>f._stop(true));
+  f.addEventListener('focus',()=>{if(f.matches(':focus-visible')&&!html.classList.contains('quiet'))f._run(60,1800)});f.addEventListener('blur',()=>f._stop(true));
   f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(f)}});});}
 initSw(document);
 // phone and browser Back closes an open project or image instead of leaving the portfolio; the address stays the same
@@ -1111,15 +1154,16 @@ document.addEventListener('click',e=>{const fig=e.target.closest('.media figure:
 // archive: open a project in a full-screen view
 const ax=$('.ax'), axIn=$('.ax-in',ax);
 function openTile(t){
+  ax._from=t;t._t=0;
   axIn.innerHTML=''; axIn.appendChild(t.querySelector('template').content.cloneNode(true));
   openDlg(ax); ax.scrollTop=0;
   $$('video.loopv',axIn).forEach(v=>lio.observe(v));
   initCar(axIn); initSw(axIn);
 }
 tiles.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();openTile(t);}));
-$('.x',ax).onclick=()=>ax.close();
-ax.addEventListener('close',()=>{closed(ax);$$('video',axIn).forEach(v=>{v.pause();lio.unobserve(v)});axIn.innerHTML='';});
-$('.x',lb).onclick=()=>lb.close();
+$('.x',ax).onclick=$('.bk',ax).onclick=()=>ax.close();
+ax.addEventListener('close',()=>{closed(ax);$$('video',axIn).forEach(v=>{v.pause();lio.unobserve(v)});axIn.innerHTML='';seen(ax._from)});
+$('.x',lb).onclick=$('.bk',lb).onclick=()=>lb.close();
 $('.pv',lb).onclick=()=>show(idx-1);
 $('.nx',lb).onclick=()=>show(idx+1);
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-img'))lb.close();});
@@ -1128,7 +1172,7 @@ let x0=null;
 lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1));x0=null;});
 lb.addEventListener('close',()=>{closed(lb);lbImg.removeAttribute('src')});
-{const mio=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('off',!x.isIntersecting)));$$('.mq').forEach(m=>{m.classList.add('off');mio.observe(m)})}
+{const mio=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('off',!x.isIntersecting)));$$('.mq,.bs').forEach(m=>{m.classList.add('off');mio.observe(m)})}
 })();
 </script>
 </body>
