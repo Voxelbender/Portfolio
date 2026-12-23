@@ -32,30 +32,66 @@ img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 
 /* cover */
-.cover{position:relative;overflow:hidden;min-height:calc(100svh - 112px);padding:calc(var(--pad) * 1.1) var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,3.4vh,48px)}
+.cover{position:relative;overflow:hidden;min-height:calc(100svh - 112px);padding:calc(var(--pad) * 1.1) var(--pad) clamp(36px,5vh,64px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(26px,3.6vh,48px)}
 .cover>*{position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.cover>.hero{position:absolute;z-index:0;right:0;bottom:0;height:100%;width:min(56%,100svh);pointer-events:none}
-.cover>.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 22%);mask-composite:intersect}
-@media (min-width:901px){.scroll{display:none}.head{max-width:52%}.lede{max-width:min(52ch,48vw)}}
+.cover>.hero{position:absolute;z-index:0;right:0;bottom:0;height:100%;width:min(44%,88svh);pointer-events:none}
+.cover>.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(0deg,transparent 0,#000 20%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(0deg,transparent 0,#000 20%);mask-composite:intersect}
+@media (min-width:901px){.scroll{display:none}.head{max-width:min(60ch,54vw)}.pillars{max-width:min(1040px,60vw)}}
 .avatar{display:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}
 .logo{--lw:clamp(220px,30vw,460px);width:var(--lw);margin-left:calc(var(--lw) * -.0292);height:auto;color:#fff;display:block}
 .role{margin:12px 0 0;color:#fff;font-size:clamp(19px,1.6vw,25px);font-weight:400;line-height:1.3}
 .role span{color:var(--mute);font-weight:300}
-.claim{font:400 clamp(19px,1.9vw,30px)/1.3 var(--serif);color:#cfcfd3;margin:0}
+.claim{font:400 clamp(22px,2.2vw,36px)/1.25 var(--serif);color:#cfcfd3;margin:0}
 .claim em{font-style:italic;color:#fff}
+.lede{margin:clamp(14px,1.6vw,22px) 0 clamp(18px,2vw,26px);color:#dcdce0;font-weight:400;font-size:clamp(17px,1.3vw,20px)}
+.pillars{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(22px,2.6vw,44px)}
+.pillars li{border-top:1px solid #3a3a40;padding-top:16px;font-size:clamp(15px,1.1vw,18px);line-height:1.45;color:#d6d6da;font-weight:400}
+.pillars b{display:block;color:var(--lime);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(13px,.95vw,15px);margin:14px 0 6px}
+/* pillar loops: thin white outlines, one lime accent, 6 s cycles offset in time */
+.lp{display:block;width:min(100%,200px);height:auto;overflow:visible;fill:none;stroke:#f2f2f4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lp *{vector-effect:non-scaling-stroke}
+.lp-team rect{transform-box:fill-box;transform-origin:center;fill:var(--bg);animation:lpTeam 7s cubic-bezier(.45,0,.2,1) infinite;animation-delay:var(--d)}
+.lp-team .c{stroke:var(--lime);stroke-width:2.5}
+@keyframes lpTeam{0%,8%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:.5}32%,80%{transform:none;opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:.5}}
+.lp-strat .tg,.lp-strat .sp{stroke-dasharray:101 300;vector-effect:none}
+.lp-strat .tg{stroke-dashoffset:101;animation:lpBall 7s ease-in-out infinite}
+.lp-strat .sp{stroke-dashoffset:0;animation:lpStairs 7s ease-in-out infinite}
+.lp-strat .me{fill:var(--lime);stroke:none;animation:lpMe 7s ease-in-out infinite}
+.lp-strat .q{fill:var(--bg);transform-box:fill-box;transform-origin:center bottom}
+.lp-strat .fp{stroke:#f2f2f4;animation:lpPole 7s ease-in-out infinite}
+.lp-strat .ff{fill:var(--bg);stroke:#f2f2f4;stroke-width:1.2;animation:lpFlag 7s ease-in-out infinite}
+@keyframes lpBall{0%{stroke-dashoffset:101;opacity:1}14%,24%{stroke-dashoffset:0;opacity:1}42%{stroke-dashoffset:-101;opacity:1}44%,100%{stroke-dashoffset:-101;opacity:0}}
+@keyframes lpStairs{0%,26%{stroke-dashoffset:101;opacity:1}46%,86%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes lpMe{0%,14%{opacity:0;transform:scale(.3)}20%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
+.lp-strat .me{transform-box:fill-box;transform-origin:center}
+@keyframes lpPole{0%,56%{opacity:0}60%,86%{opacity:1}94%,100%{opacity:0}}
+@keyframes lpFlag{0%,56%{opacity:0;fill:var(--bg)}60%,72%{opacity:1;fill:var(--bg);stroke:#f2f2f4}76%,86%{opacity:1;fill:var(--lime);stroke:var(--lime)}94%,100%{opacity:0}}
+.lp-strat .q0{animation:lpQ0 7s ease-in-out infinite}
+@keyframes lpQ0{0%,43%{opacity:0;transform:scaleY(0)}46%{opacity:1;transform:none;stroke:#f2f2f4}54%{stroke:#f2f2f4;fill:var(--bg)}56%,86%{stroke:var(--lime);fill:rgba(231,255,0,.18);opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
+.lp-strat .q1{animation:lpQ1 7s ease-in-out infinite}
+@keyframes lpQ1{0%,45%{opacity:0;transform:scaleY(0)}48%{opacity:1;transform:none;stroke:#f2f2f4}58%{stroke:#f2f2f4;fill:var(--bg)}60%,86%{stroke:var(--lime);fill:rgba(231,255,0,.18);opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
+.lp-strat .q2{animation:lpQ2 7s ease-in-out infinite}
+@keyframes lpQ2{0%,47%{opacity:0;transform:scaleY(0)}50%{opacity:1;transform:none;stroke:#f2f2f4}62%{stroke:#f2f2f4;fill:var(--bg)}64%,86%{stroke:var(--lime);fill:rgba(231,255,0,.18);opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
+.lp-strat .q3{animation:lpQ3 7s ease-in-out infinite}
+@keyframes lpQ3{0%,49%{opacity:0;transform:scaleY(0)}52%{opacity:1;transform:none;stroke:#f2f2f4}66%{stroke:#f2f2f4;fill:var(--bg)}68%,86%{stroke:var(--lime);fill:rgba(231,255,0,.18);opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
+.lp-proc .ln{stroke:#3a3a40}
+.lp-proc .s{fill:var(--bg);animation:lpStep 6s linear infinite;animation-delay:calc(-2.5s + var(--k) * .55s)}
+.lp-proc .d{fill:var(--lime);stroke:none;animation:lpRun 6s cubic-bezier(.5,0,.3,1) -2.5s infinite}
+@keyframes lpRun{0%{transform:translateX(0);opacity:0}6%,12%{transform:translateX(0);opacity:1}21%{transform:translateX(33px)}30%{transform:translateX(66px)}39%{transform:translateX(99px)}48%,70%{transform:translateX(132px);opacity:1}80%,100%{transform:translateX(132px);opacity:0}}
+@keyframes lpStep{0%,11%{stroke:#f2f2f4;fill:var(--bg)}14%,62%{stroke:var(--lime);fill:rgba(231,255,0,.12)}72%,100%{stroke:#f2f2f4;fill:var(--bg)}}
+.cover:not(.vis) .lp *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.lp *{animation:none!important}.lp-strat .tg{stroke-dashoffset:101}.lp-strat .q{stroke:var(--lime)}.lp-strat .ff{fill:var(--lime);stroke:var(--lime)}.lp-proc .s:last-of-type{stroke:var(--lime)}.lp-proc .d{transform:translateX(132px)}}
+/* second part: hands-on, then the portfolio */
+.pre{padding:clamp(56px,9vw,140px) var(--pad) 0}
+.sleeves{margin:0;color:#fff;font:400 clamp(24px,2.6vw,42px)/1.25 var(--serif);max-width:28ch}
+.sleeves em{font-style:italic;color:var(--lime)}
+.joke{margin:clamp(10px,1vw,16px) 0 clamp(26px,3vw,44px);color:var(--mute);font-size:clamp(15px,1.1vw,17px)}
+.pre+main .index{padding-top:clamp(40px,5vw,80px)}
 .pf{margin:0;font:400 clamp(54px,9vw,156px)/1 var(--serif);letter-spacing:-.02em}
 .pf span{display:inline-block;background:var(--lime);color:#0a0a0b;padding:.04em .16em .1em;margin-left:0}
-.joke{margin:8px 0 clamp(28px,3vw,44px);color:var(--mute);font-size:clamp(13px,1vw,15px)}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
-.lede{max-width:52ch;margin:clamp(18px,2vw,28px) 0 0;color:#dcdce0;font-weight:400;font-size:clamp(17px,1.35vw,20px)}
-.pillars{list-style:none;padding:0;margin:clamp(16px,1.6vw,24px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(18px,2vw,32px)}
-.pillars li{border-top:1px solid #3a3a40;padding-top:10px;font-size:clamp(15px,1.05vw,17px);line-height:1.45;color:#d6d6da;font-weight:400}
-.pillars b{display:block;color:var(--lime);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:5px}
-.sleeves{margin:14px 0 0;color:#fff;font-weight:400;font-size:clamp(16px,1.25vw,19px)}
-@media (max-width:640px){.pillars{grid-template-columns:1fr}}
-@media (min-width:901px){.pillars{max-width:min(64ch,50vw)}}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:0}
+@media (max-width:900px){.pillars{grid-template-columns:1fr;gap:26px}.lp{width:180px}}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid #2c2c31;border-radius:999px;text-decoration:none;font-size:15px;font-weight:400;transition:border-color .2s,background .2s}
 .btn:hover{border-color:#5a5a60}
 .btn.pri{background:#fff;color:#000;border-color:#fff}
@@ -292,28 +328,26 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
   <div class="head">
     <p class="claim">Every mess has a structure. <em>I find it.</em></p>
     <p class="lede">I lead creative: the people, the process and the strategy behind the work. 12+ years in the UAE, at Leo Burnett, at IMPACT BBDO, and in-house at CodeCube, where I built the creative function into a team of eleven.</p>
-    <ul class="pillars">
-      <li><b>Teams</b><span>Building, hiring and mentoring cross-functional teams: design, motion, 3D, UI/UX.</span></li>
-      <li><b>Strategy</b><span>Creative and visual strategy, from the business problem to one clear idea.</span></li>
-      <li><b>Process</b><span>How work moves from brief to launch, with clients, agencies and production partners.</span></li>
-    </ul>
-  </div>
-  <div class="intro">
-    <div>
-      <h1 class="pf"><span>Portfolio</span></h1>
-      <p class="sleeves">And when a project needs it, I roll up my sleeves. Here are some examples.</p>
-      <p class="joke">(So you don’t have to download a ~400&nbsp;MB PDF.)</p>
-      <div class="links">
-        <a class="btn pri" href="Valerii_Ilnitskii_CV.pdf" download>Download CV</a>
-        <a class="btn" href="https://www.linkedin.com/in/valerii-ilnitskii/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://www.behance.net/voxelbender" target="_blank" rel="noopener">Behance</a>
-      </div>
+    <div class="links">
+      <a class="btn pri" href="Valerii_Ilnitskii_CV.pdf" download>Download CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/valerii-ilnitskii/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://www.behance.net/voxelbender" target="_blank" rel="noopener">Behance</a>
     </div>
-    <a class="scroll" href="#work">Selected work ↓</a>
   </div>
+  <ul class="pillars">
+    <li><svg class="lp lp-team" viewBox="0 -5 160 58" aria-hidden="true"><rect class="m" style="--dx:-7px;--dy:-9px;--r:-14deg;--d:0.5s" x="12" y="12" width="24" height="24" rx="5"/><rect class="c" style="--dx:-12px;--dy:9px;--r:10deg;--d:0s" x="40" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:-2px;--dy:10px;--r:11deg;--d:0.35s" x="68" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:4px;--dy:-10px;--r:12deg;--d:0.55s" x="96" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:9px;--dy:8px;--r:-10deg;--d:0.7s" x="124" y="12" width="24" height="24" rx="5"/></svg><b>Teams</b><span>Building, hiring and mentoring cross-functional teams: design, motion, 3D, UI/UX.</span></li>
+    <li><svg class="lp lp-strat" viewBox="0 -10 160 58" aria-hidden="true"><path class="tg" pathLength="100" d="M70 30 C 52 30, 46 14, 62 10 S 92 12, 86 28 S 58 40, 54 24 S 74 4, 88 16 S 82 40, 66 36 S 50 18, 64 16 S 84 24, 78 30"/><path class="sp" pathLength="100" d="M2 44 H38 V35 H68 V26 H98 V17 H128 V8 H150"/><circle class="me" cx="8" cy="39" r="3.5"/><rect class="q q0" x="21" y="35" width="8" height="8" rx="2"/><rect class="q q1" x="51" y="26" width="8" height="8" rx="2"/><rect class="q q2" x="81" y="17" width="8" height="8" rx="2"/><rect class="q q3" x="111" y="8" width="8" height="8" rx="2"/><path class="fp" d="M144 8 V-6"/><path class="ff" d="M144 -6 L153 -2.5 L144 1 Z"/></svg><b>Strategy</b><span>Creative and visual strategy, from the business problem to one clear idea.</span></li>
+    <li><svg class="lp lp-proc" viewBox="0 -5 160 58" aria-hidden="true"><path class="ln" d="M14 24 H146"/><rect class="s" style="--k:0" x="6" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:1" x="39" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:2" x="72" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:3" x="105" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:4" x="138" y="16" width="16" height="16" rx="4"/><circle class="d" cx="14" cy="24" r="4"/></svg><b>Process</b><span>How work moves from brief to launch, with clients, agencies and production partners.</span></li>
+  </ul>
 </header>
 
 <ul class="awards" aria-label="Recognition"><li><b>Effie MENA</b><span>Silver &amp; Bronze · Ferrero</span></li><li><b>Dubai Lynx</b><span>Silver, plus Top-3 shortlist</span></li><li><b>Cannes Lions</b><span>Shortlist · Tim Hortons</span></li><li><b>ABSOLUT Art Competition</b><span>1st place</span></li><li><b>Expo 2020 Dubai</b><span>Logo finalist, 19,000+ entries</span></li><li><b>INDIGO Design Awards</b><span>Gold, two years</span></li></ul>
+
+<section class="pre" aria-labelledby="pf">
+  <p class="sleeves">And when a project needs it, I roll up my sleeves. Here are <em>some</em> examples.</p>
+  <p class="joke">(So you don’t have to download a ~400&nbsp;MB PDF.)</p>
+  <h1 class="pf" id="pf"><span>Portfolio</span></h1>
+</section>
 
 <main>
 <section class="index" id="work">
@@ -901,6 +935,7 @@ function setOpen(sec,on,back){sec.classList.toggle('open',on);$('.more-b',sec).s
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 cases.forEach(sec=>$('.more-b',sec).addEventListener('click',()=>{const on=!sec.classList.contains('open');
   if(on&&!rm){sec.classList.add('opening');setTimeout(()=>{sec.classList.remove('opening');setOpen(sec,true,true)},160)}else setOpen(sec,on,true)}));
+if('IntersectionObserver' in window){const cio=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('vis',x.isIntersecting)));cio.observe($('.cover'))}else $('.cover').classList.add('vis');
 if('IntersectionObserver' in window){const vio=new IntersectionObserver(es=>es.forEach(x=>x.target.parentNode.classList.toggle('vis',x.isIntersecting)),{threshold:0});cases.forEach(c=>vio.observe($('.more-bar',c)))}
 
 // "See full case" flow: a row of bars that turn into a lime-outlined card in the middle and step left to right
