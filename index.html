@@ -32,12 +32,12 @@ img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 
 /* cover */
-.cover{position:relative;overflow:hidden;min-height:calc(100svh - 112px);padding:calc(var(--pad) * 1.1) var(--pad) clamp(36px,5vh,64px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(26px,3.6vh,48px)}
+.cover{position:relative;overflow:hidden;min-height:calc(100svh - 40px);padding:calc(var(--pad) * 1.1) var(--pad) clamp(36px,5vh,64px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(26px,3.6vh,48px)}
 .cover>*{position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .cover>.hero{position:absolute;z-index:0;right:0;bottom:0;height:100%;width:min(40%,84svh);pointer-events:none}
 .cover>.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(0deg,transparent 0,#000 20%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(0deg,transparent 0,#000 20%);mask-composite:intersect}
-@media (min-width:901px){.scroll{display:none}.head{max-width:min(60ch,54vw)}.pillars{max-width:min(1040px,56vw)}}
+@media (min-width:901px){.scroll{display:none}.head{max-width:min(820px,56vw)}.lede{max-width:58ch}.pillars{max-width:min(1040px,56vw)}}
 .avatar{display:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}
 .logo{--lw:clamp(220px,30vw,460px);width:var(--lw);margin-left:calc(var(--lw) * -.0292);height:auto;color:#fff;display:block}
 .role{margin:12px 0 0;color:#fff;font-size:clamp(19px,1.6vw,25px);font-weight:400;line-height:1.3}
@@ -351,6 +351,33 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
   .end h2{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== one type scale: headline (serif), subheadline, copy, small (labels and captions) ===== */
+:root{--t-h:clamp(28px,2.6vw,40px);--t-sub:clamp(18px,1.3vw,20px);--t-copy:16px;--t-sm:13px}
+body{font-size:var(--t-copy)}
+.ihead h2,.case h2 .ti,.ax-text h2 .ti,.end h2,.claim,.sleeves{font-size:var(--t-h);line-height:1.15}
+.role,.lede{font-size:var(--t-sub);line-height:1.5}
+dd,.case .f-did dd,.case .f-outcome dd,.pillars li,.ihead p,.joke,.btn,.chip,.more-b .o,.more-b .c,.end p,.cap .ti,.awards b,.certs b,.sleeves+.joke{font-size:var(--t-copy)}
+dt,.pillars b,.case h2 .cl,.ax-text h2 .cl,.meta,.cnum,.tag,.awards span,.certs span,.rail,.rail a,.cap .num,.cap .cl,.tcap .cl,.tcap .ti,.tcap .tm,.label,.fine,.rl,.dots a span,.scroll{font-size:var(--t-sm)}
+.label,.tcap .label{letter-spacing:.06em;font-size:var(--t-sm)}
+.rail .rn{font-size:var(--t-sm)}
+/* quieter header rhythm: one 24/40 px step */
+.cover{gap:40px}
+.role{margin-top:10px}
+.lede{margin:16px 0 24px}
+.pillars b{margin:16px 0 6px}
+/* recognition band: its own light band between the director block and the hands-on part */
+.recog{background:#f0f0f2;color:#0a0a0b;padding:clamp(32px,3.6vw,52px) var(--pad);margin-top:clamp(24px,4vw,56px)}
+.recog .rl{margin:0 0 14px;text-transform:uppercase;letter-spacing:.14em;color:#5c5c62;font-weight:500}
+.recog .awards,.recog .certs{list-style:none;margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(20px,2.6vw,40px)}
+.recog .certs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.recog .awards+.rl{margin-top:clamp(26px,3vw,40px);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid #d4d4d8}
+.recog li{display:flex;flex-direction:column;line-height:1.35}
+.recog b{font-weight:500;color:#0a0a0b;display:flex;align-items:flex-start;gap:9px}
+.recog b::before{content:"";width:7px;height:7px;border-radius:50%;background:#0a0a0b;flex:none;margin-top:calc(.675em - 3.5px)}
+.recog .certs b::before{border-radius:2px}
+.recog span{color:#4a4a50;padding-left:16px;margin-top:3px}
+@media (max-width:900px){.recog .awards{grid-template-columns:repeat(2,minmax(0,1fr))}.recog .certs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -379,7 +406,12 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
   </ul>
 </header>
 
-<ul class="awards" aria-label="Recognition"><li><b>Effie MENA</b><span>Silver &amp; Bronze · Ferrero</span></li><li><b>Dubai Lynx</b><span>Silver, plus Top-3 shortlist</span></li><li><b>Cannes Lions</b><span>Shortlist · Tim Hortons</span></li><li><b>ABSOLUT Art Competition</b><span>1st place</span></li><li><b>Expo 2020 Dubai</b><span>Logo finalist, 19,000+ entries</span></li><li><b>INDIGO Design Awards</b><span>Gold, two years</span></li></ul>
+<section class="recog" aria-label="Recognition">
+  <p class="rl">Awards</p>
+  <ul class="awards"><li><b>Effie MENA</b><span>Silver &amp; Bronze · Ferrero</span></li><li><b>Dubai Lynx</b><span>Silver, plus Top-3 shortlist</span></li><li><b>Cannes Lions</b><span>Shortlist · Tim Hortons</span></li><li><b>ABSOLUT Art Competition</b><span>1st place</span></li><li><b>RTA NOL Card</b><span>Winner, Anniversary Edition design</span></li><li><b>Expo 2020 Dubai</b><span>Logo finalist, 19,000+ entries</span></li><li><b>INDIGO Design Awards</b><span>Gold, two years</span></li><li><b>OFFF Barcelona</b><span>Selected for The Screen, with CodeCube</span></li></ul>
+  <p class="rl">Certificates</p>
+  <ul class="certs"><li><b>IDEO U</b><span>Foundations in Creative Leadership</span></li><li><b>IDEO U</b><span>Leading for Creativity</span></li><li><b>IDEO U</b><span>Storytelling for Influence</span></li></ul>
+</section>
 
 <section class="pre" aria-labelledby="pf">
   <p class="sleeves">And when a project needs it, I roll up my sleeves. Here are <em>some</em> examples.</p>
