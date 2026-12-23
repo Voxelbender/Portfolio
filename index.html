@@ -195,15 +195,18 @@ img{display:block;max-width:100%;height:auto}
 .card{text-decoration:none;display:block}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
 .card .frame,.tile .frame{position:relative}
-.card .frame::before,.card .frame::after,.tile .frame::before,.tile .frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+.card .frame::before,.card .frame::after,.tile .frame::before,.tile .frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .25s ease-out;
   background-size:4px 4px;-webkit-mask-image:radial-gradient(ellipse var(--wx,34%) var(--wy,58%) at var(--wcx,62%) var(--wcy,66%),transparent 70%,rgba(0,0,0,.25) 78%,#000 86%,#000 89%,rgba(0,0,0,.3) 94%,transparent 100%);mask-image:radial-gradient(ellipse var(--wx,34%) var(--wy,58%) at var(--wcx,62%) var(--wcy,66%),transparent 70%,rgba(0,0,0,.25) 78%,#000 86%,#000 89%,rgba(0,0,0,.3) 94%,transparent 100%);
   -webkit-mask-size:400% 400%;mask-size:400% 400%;-webkit-mask-position:66% 66%;mask-position:66% 66%}
 .card:nth-child(3n+2) .frame,.tile:nth-child(3n+2) .frame{--wx:30%;--wy:66%;--wcy:58%}.card:nth-child(3n) .frame,.tile:nth-child(3n) .frame{--wx:40%;--wy:50%;--wcx:58%;--wcy:72%}
 .card .frame::before,.tile .frame::before{background-image:radial-gradient(circle,rgba(246,246,248,.85) 0 .8px,transparent 1.35px)}
 .card .frame::after,.tile .frame::after{background-image:radial-gradient(circle,rgba(231,255,0,.9) 0 .7px,transparent 1.2px);background-position:2px 2px}
-.card:hover .frame::before,.tile:hover .frame::before{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) both}
-.card:hover .frame::after,.tile:hover .frame::after{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) .16s both}
-@keyframes pxw{0%{opacity:1;-webkit-mask-position:66% 66%;mask-position:66% 66%}100%{opacity:1;-webkit-mask-position:6% 6%;mask-position:6% 6%}}
+/* the wave runs off the card for its first third of a second, so it starts from there: dots show at once;
+   when the pointer leaves, the running wave fades instead of being cut */
+:is(.card,.tile):hover .frame::before,:is(.card,.tile):hover .frame::after{opacity:1;transition:none}
+.wave .frame::before{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) -.32s both}
+.wave .frame::after{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) -.16s both}
+@keyframes pxw{0%{-webkit-mask-position:66% 66%;mask-position:66% 66%}100%{-webkit-mask-position:6% 6%;mask-position:6% 6%}}
 }
 .frame{aspect-ratio:4/3;overflow:hidden;background:#141416;border-radius:6px}
 .thumb{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
@@ -1047,6 +1050,9 @@ if(rm&&smil&&smil.pauseAnimations){smil.pauseAnimations();smil.setCurrentTime(6.
 $('.rx',rail).onclick=()=>{if(curCase)setOpen(curCase,false,true)};
 function step(d){const i=curCase?cases.indexOf(curCase):-1;const t=cases[Math.max(0,Math.min(cases.length-1,i+d))];if(t)t.scrollIntoView({block:'start'});}
 $('.rp',rail).onclick=()=>step(-1);$('.rnx',rail).onclick=()=>step(1);
+// hover wave: restarts on every entry and is removed when it has run
+[...cards,...tiles].forEach(c=>{c.addEventListener('pointerenter',()=>{c.classList.remove('wave');void c.offsetWidth;c.classList.add('wave')});
+  c.addEventListener('animationend',e=>{if(e.pseudoElement==='::after')c.classList.remove('wave')})});
 // a card from the grid opens its case expanded: the reader already chose it
 cards.forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.classList.contains('case'))setOpen(t,true,false)}));
 // the address bar always stays the plain portfolio address: every link opens at the top
