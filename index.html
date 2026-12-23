@@ -139,7 +139,7 @@ img{display:block;max-width:100%;height:auto}
 .more-bar{display:none}
 .js .more-bar{display:flex;justify-content:center;position:relative;z-index:2}
 .more-b{display:flex;flex-direction:column;align-items:center;width:100%;min-height:44px;padding:18px 0 0;border:0;background:none;color:#fff;font:400 var(--t-copy)/1.2 var(--sans);letter-spacing:.02em;cursor:pointer}
-.more-b .lbl{display:flex;align-items:center;justify-content:center;width:100%;margin-top:18px;padding:22px 0 6px;border-top:1px solid #3a3a40}
+.more-b .lbl{display:flex;align-items:center;justify-content:center;width:100%;margin-top:19px;padding:22px 0 6px;border-top:1px solid #3a3a40}
 .more-b .o,.more-b .c{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font:500 var(--t-copy)/1.2 var(--sans);letter-spacing:.02em;transition:background .2s,color .2s,border-color .2s,transform .2s}
 .more-b .o{background:var(--lime);color:#0a0a0b;border:1px solid var(--lime)}
 .more-b .c{background:none;color:#fff;border:1px solid #4a4a50;font-weight:400}
@@ -153,6 +153,9 @@ img{display:block;max-width:100%;height:auto}
 .flow i{position:absolute;left:50%;top:50%;box-sizing:border-box;border-radius:2px;will-change:transform}
 .case.opening .flow{opacity:0;transform:scaleX(.6)}
 .js .case.open .flow{display:none}
+/* closed case: hero, cards, line and button all stand 22 px apart (the middle card is drawn 3 px inside its box) */
+.js .case:not(.open)>.more-bar{margin-top:calc(19px - var(--gap))}
+.js .case:not(.open) .more-b{padding-top:0}
 .js .case.open .more-b{padding-top:0}
 .js .case.open .more-b .lbl{margin-top:0}
 .js .case:not(.open) .more-b .c,.js .case.open .more-b .o{display:none}
@@ -240,7 +243,7 @@ img{display:block;max-width:100%;height:auto}
 [hidden]{display:none!important}
 
 /* cases: hard cuts. Colour lives only in the icons, white plus one accent each: lime = V and the result, blue = the task, pink = the idea */
-.case{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,2.6vw,40px);padding:clamp(64px,9vw,140px) var(--pad);border-top:1px solid var(--line)}
+.case{--gap:clamp(24px,2.6vw,40px);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);padding:clamp(64px,9vw,140px) var(--pad);border-top:1px solid var(--line)}
 .case .text-in{display:grid;grid-template-columns:minmax(0,1fr);row-gap:0}
 .case .meta{margin-bottom:clamp(18px,2vw,28px)}
 @media (min-width:901px){
@@ -348,6 +351,8 @@ dialog.ax::backdrop{background:rgba(0,0,0,.85)}
 .end h2{font:400 var(--t-h)/1.15 var(--serif);margin:0}
 /* like the opening line: the question quiet, the answer white */
 .end h2{color:#cfcfd3}.end h2 em{display:block;color:#fff}
+/* the last word on the same lime plate as "Portfolio" in the opening */
+.end h2 .tg{display:inline-block;background:var(--lime);color:#0a0a0b;line-height:1;padding:.04em .16em .14em;margin-top:.08em}
 .steps{list-style:none;margin:clamp(36px,3.6vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,64px);font-size:var(--t-copy);line-height:1.45;color:#d6d6da;font-weight:400}
 .steps li{text-wrap:pretty;border-top:1px solid #3a3a40;padding-top:20px}
 .steps b{display:block;color:#fff;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:var(--t-sm);margin-bottom:8px}
@@ -364,7 +369,7 @@ dialog.ax::backdrop{background:rgba(0,0,0,.85)}
 .bs.off .bs-t{animation-play-state:paused}
 @media (hover:hover){.bs:hover .bs-t{animation-play-state:paused}}
 @media (max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:36px}.steps li{padding-top:20px}
-  .end h2{font-size:min(var(--t-h),6.6vw)}
+  .end h2{font-size:min(var(--t-h),6.35vw)}
   .e-c{margin-top:38vh;margin-top:38svh}.fine{margin-top:22vh;margin-top:22svh}}
 @keyframes bs{from{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.bs{overflow-x:auto}.bs-t{animation:none}.bs img+img{display:none}}
@@ -383,7 +388,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
   .cover>.hero{display:none}
   .avatar{display:block}
   .row{max-width:var(--mw)}
-  .case,.ax-in{grid-template-columns:minmax(0,1fr);gap:28px}
+  .case,.ax-in{--gap:28px;grid-template-columns:minmax(0,1fr);gap:28px}
   .agrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rail .rc{min-width:0;max-width:46vw}
 }
@@ -1013,7 +1018,7 @@ dt .ic{color:#cfcfd3}
   <div class="bs" role="img" aria-label="Samsung, Mercedes-Benz, Government of Dubai, Adobe, McDonald’s, Ferrero Rocher, adidas, Sony, UNDP, ABSOLUT, Huawei, RTA, Tim Hortons, LG, ADCB, Ford, PepsiCo, Meraas, Expo 2020 Dubai, GMC, Sadia, Xiaomi, London Dairy, Accor, OSN, Doctors Without Borders, Dubai, BEEAH, Jotun"><div class="bs-t"><img src="img/brands.svg" width="5781" height="64" loading="lazy" decoding="async" alt=""><img src="img/brands.svg" width="5781" height="64" loading="lazy" decoding="async" alt="" aria-hidden="true"></div></div>
   <p class="b-l">Governments, global brands. Each had its own voice. My job was to find it.</p>
   <div class="e-t e-c">
-    <h2>Bring me a good mess. <em>We’ll find its structure together.</em></h2>
+    <h2>Bring me a good mess. <em>We’ll find its structure <span class="tg">together.</span></em></h2>
     <div class="links">
       <a class="btn pri" href="Valerii_Ilnitskii_CV.pdf" download>Download CV</a>
       <a class="btn" href="https://www.linkedin.com/in/valerii-ilnitskii/" target="_blank" rel="noopener">LinkedIn</a>
