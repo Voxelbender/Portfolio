@@ -206,14 +206,27 @@ img{display:block;max-width:100%;height:auto}
 :is(.card,.tile):hover .frame::before,:is(.card,.tile):hover .frame::after{opacity:1;transition:none}
 .wave .frame::before{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) -.32s both}
 .wave .frame::after{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) -.16s both}
+/* 1 px outline: two lines leave the bottom-right corner as the wave enters at the top left and meet there as it leaves.
+   Same clock and easing as the wave; the offsets make the visible part of both begin and end together */
+.edge{position:absolute;inset:0;z-index:2;width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;pointer-events:none;opacity:0;transition:opacity .25s ease-out}
+.edge path{stroke-dasharray:3 9;stroke-dashoffset:3.31}
+.edge .li{stroke:var(--lime)}
+:is(.card,.tile):hover .edge{opacity:1;transition:none}
+.wave .edge path{animation:edge 1.3s cubic-bezier(.4,0,.3,1) -.32s both}
+.wave .edge .li{animation-delay:-.16s}
+@keyframes edge{0%{stroke-dashoffset:3.31}100%{stroke-dashoffset:1.91}}
 @keyframes pxw{0%{-webkit-mask-position:66% 66%;mask-position:66% 66%}100%{-webkit-mask-position:6% 6%;mask-position:6% 6%}}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
+.frame{position:relative}
+:is(.card,.tile):hover .frame::after{content:"";position:absolute;inset:0;border:1px solid var(--lime);border-radius:inherit;pointer-events:none}
 }
 .frame{aspect-ratio:4/3;overflow:hidden;background:#141416;border-radius:6px}
 .thumb{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .card:hover .thumb{transform:scale(1.03)}
 .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding-top:10px;line-height:1.35}
 .cap .num,.cap .cl{font-size:var(--t-sm)}
-.cap .num{color:var(--dim);letter-spacing:.06em;min-width:20px}
+.cap .num{color:var(--mute);letter-spacing:.06em;min-width:20px}
 .cap .cl{font-weight:500}
 .cap .ti{flex-basis:100%;padding-left:28px;color:var(--mute)}
 [hidden]{display:none!important}
@@ -235,8 +248,8 @@ img{display:block;max-width:100%;height:auto}
  .media .row:not(.n1){max-width:var(--mw)}
  .media .row.n1{--h:78vh}
 }
-.cnum{font:italic 400 var(--t-sm)/1 var(--serif);color:var(--mute);margin:0 0 22px;letter-spacing:.04em}
-.cnum span{color:var(--dim)}
+.cnum{font:italic 400 var(--t-sub)/1 var(--serif);color:#fff;margin:0 0 20px;letter-spacing:.04em}
+.cnum span{color:var(--mute)}
 .case h2{margin:0 0 14px;font-weight:400}
 .case h2 .cl{display:block;font:500 var(--t-sm)/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
 .case h2 .ti{display:block;font:400 var(--t-h)/1.15 var(--serif);letter-spacing:-.01em}
@@ -1050,9 +1063,18 @@ if(rm&&smil&&smil.pauseAnimations){smil.pauseAnimations();smil.setCurrentTime(6.
 $('.rx',rail).onclick=()=>{if(curCase)setOpen(curCase,false,true)};
 function step(d){const i=curCase?cases.indexOf(curCase):-1;const t=cases[Math.max(0,Math.min(cases.length-1,i+d))];if(t)t.scrollIntoView({block:'start'});}
 $('.rp',rail).onclick=()=>step(-1);$('.rnx',rail).onclick=()=>step(1);
-// hover wave: restarts on every entry and is removed when it has run
-[...cards,...tiles].forEach(c=>{c.addEventListener('pointerenter',()=>{c.classList.remove('wave');void c.offsetWidth;c.classList.add('wave')});
-  c.addEventListener('animationend',e=>{if(e.pseudoElement==='::after')c.classList.remove('wave')})});
+// hover wave and outline: restart on every entry, fade on leave
+if(!rm&&matchMedia('(hover:hover) and (pointer:fine)').matches)[...cards,...tiles].forEach(c=>{let t=0;
+  c.addEventListener('pointerenter',()=>{clearTimeout(t);drawEdge($('.frame',c));c.classList.remove('wave');void c.offsetWidth;c.classList.add('wave')});
+  c.addEventListener('pointerleave',()=>{t=setTimeout(()=>c.classList.remove('wave'),300)})});
+// the outline follows the rounded corners and sits on whole screen pixels, so it stays a crisp 1 px at any card size
+function drawEdge(f){let g=$('.edge',f);
+  if(!g){f.insertAdjacentHTML('beforeend','<svg class="edge" aria-hidden="true">'+'<path pathLength="1"/>'.repeat(2)+'<path class="li" pathLength="1"/>'.repeat(2)+'</svg>');g=$('.edge',f)}
+  const b=f.getBoundingClientRect(),d=devicePixelRatio,px=v=>Math.round(v*d)/d,l=.5,t=.5,r=px(b.right)-px(b.left)-.5,m=px(b.bottom)-px(b.top)-.5,
+    R=parseFloat(getComputedStyle(f).borderTopLeftRadius)-.5,q=R*(1-Math.SQRT1_2),a=`A${R} ${R} 0 0 `,
+    from=`M${r-q} ${m-q}`,to=`${l+q} ${t+q}`,
+    left=`${from}${a}1 ${r-R} ${m}H${l+R}${a}1 ${l} ${m-R}V${t+R}${a}1 ${to}`,up=`${from}${a}0 ${r} ${m-R}V${t+R}${a}0 ${r-R} ${t}H${l+R}${a}0 ${to}`;
+  $$('path',g).forEach((p,i)=>p.setAttribute('d',i%2?up:left))}
 // a card from the grid opens its case expanded: the reader already chose it
 cards.forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.classList.contains('case'))setOpen(t,true,false)}));
 // the address bar always stays the plain portfolio address: every link opens at the top
