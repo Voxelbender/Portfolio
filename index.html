@@ -213,13 +213,13 @@ img{display:block;max-width:100%;height:auto}
 .chip.on{color:#000;background:#fff;border-color:#fff}
 /* live counter: how many works the filter shows, and how they split between Selected and Archive */
 .filters{--ch:43px;align-items:center}
-.count{flex:none;display:grid;place-items:center;width:var(--ch);height:var(--ch);border:1px solid var(--lime);border-radius:50%;color:rgba(255,255,255,.7);font-weight:400;font-variant-numeric:tabular-nums}
+.count{flex:none;display:grid;place-items:center;width:var(--ch);height:var(--ch);border:1.5px solid var(--blue);border-radius:50%;color:#fff;font-weight:400;font-variant-numeric:tabular-nums}
 .split{color:var(--mute);white-space:nowrap}
 @media (max-width:900px){.index.by .jump{visibility:hidden;width:0;overflow:hidden}} /* the counter line already leads to the archive */
 .split a,.none a{color:#cfcfd3;text-decoration:none;display:inline-block;padding:10px 0;margin:-10px 0;transition:color .2s}
 .split a:hover,.none a:hover{color:#fff}
 /* choosing a filter: the arrow nods down three times, then rests (with a mouse only) */
-.split i{display:inline-block;font-style:normal}
+.split i,.none i{display:inline-block;font-style:normal;font-weight:500;color:var(--blue)}
 @media (min-width:901px) and (hover:hover) and (prefers-reduced-motion:no-preference){.split i{animation:nod 1s .35s ease-in-out 3}}
 @keyframes nod{0%,70%,100%{transform:none}35%{transform:translateY(5px)}}
 .none{margin:0;color:var(--mute)}
@@ -1081,7 +1081,7 @@ $$('.chip').forEach(b=>b.addEventListener('click',()=>{
   const all=f==='all',shown=a=>a.filter(x=>!x.hidden).length,s=shown(cards),a=shown(tiles),of=(n,t)=>'·\u00a0'+(all?t:n+'\u00a0of\u00a0'+t);
   $('#n-sel').textContent=of(s,cards.length);$('#n-arc').textContent=of(a,tiles.length);$('#n-all').textContent=s+a;
   $('#work').classList.toggle('by',!all&&a>0);$('#split').hidden=all||!s;$('#split').innerHTML=s+' here'+(a?' + <a href="#archive">'+a+' more in the archive <i>↓</i></a>':'');
-  $('#none').hidden=s>0;$('#none a').textContent=(a>1?'All '+a+' are':'The only one is')+' in the archive ↓';
+  $('#none').hidden=s>0;$('#none a').innerHTML=(a>1?'All '+a+' are':'The only one is')+' in the archive <i>↓</i>';
   $('#n-live').textContent=b.textContent+': '+(s+a)+' works, '+s+' selected, '+a+' in the archive';
 }));
 
