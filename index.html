@@ -12,6 +12,7 @@
 <meta property="og:description" content="Creative & Design Director, Dubai. Teams, strategy, process, and selected work.">
 <meta property="og:image" content="https://voxelbender.github.io/Portfolio/img/og.jpg">
 <meta property="og:url" content="https://voxelbender.github.io/Portfolio/">
+<link rel="canonical" href="https://voxelbender.github.io/Portfolio/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
@@ -1026,7 +1027,13 @@ function step(d){const i=curCase?cases.indexOf(curCase):-1;const t=cases[Math.ma
 $('.rp',rail).onclick=()=>step(-1);$('.rnx',rail).onclick=()=>step(1);
 // a card from the grid opens its case expanded: the reader already chose it
 cards.forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.classList.contains('case'))setOpen(t,true,false)}));
-{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('case'))setOpen(t,true,false);}
+// the address bar always stays the plain portfolio address: every link opens at the top
+if(location.hash||location.search)history.replaceState(null,'',location.pathname);
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+scrollTo({top:0,behavior:'instant'});addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
+  const id=a.getAttribute('href').slice(1),t=id?document.getElementById(id):null;
+  if(t)t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else scrollTo({top:0});},true);
 
 // looping videos play only while on screen
 const lio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{rootMargin:'200px'});
@@ -1051,13 +1058,10 @@ function openTile(t,push){
   ax.showModal(); ax.scrollTop=0;
   $$('video.loopv',axIn).forEach(v=>lio.observe(v));
   initCar(axIn);
-  if(push) history.replaceState(null,'','#'+t.id);
 }
 tiles.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();openTile(t,true);}));
 $('.x',ax).onclick=()=>ax.close();
-ax.addEventListener('close',()=>{$$('video',axIn).forEach(v=>{v.pause();lio.unobserve(v)});axIn.innerHTML='';
-  if(tiles.some(t=>'#'+t.id===location.hash)) history.replaceState(null,'','#archive');});
-const deep=tiles.find(t=>'#'+t.id===location.hash); if(deep) openTile(deep,false);
+ax.addEventListener('close',()=>{$$('video',axIn).forEach(v=>{v.pause();lio.unobserve(v)});axIn.innerHTML='';});
 $('.x',lb).onclick=()=>lb.close();
 $('.pv',lb).onclick=()=>show(idx-1);
 $('.nx',lb).onclick=()=>show(idx+1);
