@@ -47,7 +47,10 @@ img{display:block;max-width:100%;height:auto}
 [tabindex="-1"]:focus{outline:0}
 
 /* cover */
-.cover{position:relative;overflow:hidden;min-height:calc(100svh - 40px);padding:calc(var(--pad) * 1.1) var(--pad) clamp(36px,5vh,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.cover{position:relative;overflow:hidden;min-height:calc(100svh - 40px);padding:calc(var(--pad) * 1.1) var(--pad) clamp(36px,5vh,64px);
+  /* free height is shared 2:3, so the claim sits closer to the name than to the pillars */
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(24px,2fr) auto minmax(40px,3fr) auto}
+.cover>.head{grid-row:3}.cover>.pillars{grid-row:5}
 .cover>*{position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .cover>.hero{position:absolute;z-index:0;right:0;bottom:0;height:100%;width:min(40%,84svh);pointer-events:none}
@@ -55,7 +58,7 @@ img{display:block;max-width:100%;height:auto}
 @media (min-width:901px){.head{max-width:min(820px,56vw)}.lede{max-width:58ch}.pillars{max-width:min(1240px,56vw)}.pillars .lp-proc{width:min(80.6%,250px)}}
 .avatar{display:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}
 .logo{--lw:clamp(220px,30vw,460px);width:var(--lw);margin-left:calc(var(--lw) * -.0292);height:auto;color:#fff;display:block}
-.role{margin:10px 0 0;color:#fff;font-size:var(--t-sub);font-weight:400;line-height:1.5}
+.role{margin:10px 0 0;color:rgba(255,255,255,.7);font-size:var(--t-sub);font-weight:400;line-height:1.5}
 .role span{color:var(--mute);font-weight:300}
 .claim{font:400 var(--t-h)/1.15 var(--serif);color:#cfcfd3;margin:0}
 .claim em{font-style:italic;color:#fff}
