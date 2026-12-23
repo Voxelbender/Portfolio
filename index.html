@@ -51,9 +51,26 @@ img{display:block;max-width:100%;height:auto}
 /* pillar loops: thin white outlines, one lime accent, 6 s cycles offset in time */
 .lp{display:block;width:min(100%,250px);height:auto;overflow:visible;fill:none;stroke:#f2f2f4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .lp *{vector-effect:non-scaling-stroke}
-.lp-team rect{transform-box:fill-box;transform-origin:center;fill:var(--bg);animation:lpTeam 7s cubic-bezier(.45,0,.2,1) infinite;animation-delay:var(--d)}
-.lp-team .c{stroke:var(--lime);stroke-width:2.5}
-@keyframes lpTeam{0%,8%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:.5}32%,80%{transform:none;opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:.5}}
+.lp-team .slot{stroke:#4a4a50;stroke-dasharray:3 3;stroke-width:1.2;animation:lpSlot 7s ease-in-out infinite}
+.lp-team .me{fill:var(--bg);stroke:var(--lime);stroke-width:2.5;animation:lpMe2 7s ease-in-out infinite}
+.lp-team .h{fill:var(--bg);transform-box:fill-box;transform-origin:center}
+.lp-team .spark{fill:var(--lime);stroke:none;animation:lpSpark 7s ease-in-out infinite}
+@keyframes lpSlot{0%{opacity:0}8%,84%{opacity:1}94%,100%{opacity:0}}
+@keyframes lpMe2{0%,4%{opacity:0}10%,86%{opacity:1}95%,100%{opacity:0}}
+@keyframes lpSpark{0%,44%{opacity:0;transform:none}46%{opacity:1;transform:none}51%{transform:translateX(-32px)}56%{transform:none}61%{transform:translateX(32px)}66%{transform:translateX(64px)}71%{transform:translateX(96px);opacity:1}74%,100%{transform:translateX(96px);opacity:0}}
+.lp-team .h0{animation:lpH0 7s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes lpH0{0%,10%{opacity:0;transform:translate(14px,-10px) rotate(25deg)}18%{opacity:1;transform:none;stroke:#bdbdc2}50%{stroke:#bdbdc2;transform:none}52%{stroke:var(--lime);transform:scale(1.14)}57%,86%{stroke:#fff;transform:scale(1.06);opacity:1}95%,100%{opacity:0;transform:scale(1.06)}}
+.lp-team .h2{animation:lpH2 7s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes lpH2{0%,16%{opacity:0;transform:translate(14px,-10px) rotate(25deg)}24%{opacity:1;transform:none;stroke:#bdbdc2}60%{stroke:#bdbdc2;transform:none}62%{stroke:var(--lime);transform:scale(1.14)}67%,86%{stroke:#fff;transform:scale(1.06);opacity:1}95%,100%{opacity:0;transform:scale(1.06)}}
+.lp-team .h3{animation:lpH3 7s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes lpH3{0%,22%{opacity:0;transform:translate(14px,-10px) rotate(25deg)}30%{opacity:1;transform:none;stroke:#bdbdc2}65%{stroke:#bdbdc2;transform:none}67%{stroke:var(--lime);transform:scale(1.14)}72%,86%{stroke:#fff;transform:scale(1.06);opacity:1}95%,100%{opacity:0;transform:scale(1.06)}}
+.lp-team .h4{animation:lpH4 7s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes lpH4{0%,28%{opacity:0;transform:translate(14px,-10px) rotate(25deg)}36%{opacity:1;transform:none;stroke:#bdbdc2}70%{stroke:#bdbdc2;transform:none}72%{stroke:var(--lime);transform:scale(1.14)}77%,86%{stroke:#fff;transform:scale(1.06);opacity:1}95%,100%{opacity:0;transform:scale(1.06)}}
+.pillars .w{font-style:normal;transition:color .3s}
+.cover.vis .tw1{animation:lpW1 7s linear infinite}.cover.vis .tw2{animation:lpW2 7s linear infinite}.cover.vis .tw3{animation:lpW3 7s linear infinite}
+@keyframes lpW1{0%,1%{color:inherit}3%,12%{color:var(--lime)}15%,100%{color:inherit}}
+@keyframes lpW2{0%,11%{color:inherit}14%,36%{color:var(--lime)}40%,100%{color:inherit}}
+@keyframes lpW3{0%,43%{color:inherit}46%,72%{color:var(--lime)}76%,100%{color:inherit}}
 .lp-strat .tg,.lp-strat .sp{stroke-dasharray:101 300;vector-effect:none}
 .lp-strat .tg{stroke-dashoffset:101;animation:lpBall 7s ease-in-out infinite}
 .lp-strat .sp{stroke-dashoffset:0;animation:lpStairs 7s ease-in-out infinite}
@@ -76,12 +93,33 @@ img{display:block;max-width:100%;height:auto}
 .lp-strat .q3{animation:lpQ3 7s ease-in-out infinite}
 @keyframes lpQ3{0%,49%{opacity:0;transform:scaleY(0)}52%{opacity:1;transform:none;stroke:#f2f2f4}66%{stroke:#f2f2f4;fill:var(--bg)}68%,86%{stroke:var(--lime);fill:rgba(231,255,0,.18);opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
 .lp-proc .ln{stroke:#3a3a40}
-.lp-proc .s{fill:var(--bg);animation:lpStep 6s linear infinite;animation-delay:calc(-2.5s + var(--k) * .55s)}
-.lp-proc .d{fill:var(--lime);stroke:none;animation:lpRun 6s cubic-bezier(.5,0,.3,1) -2.5s infinite}
-@keyframes lpRun{0%{transform:translateX(0);opacity:0}6%,12%{transform:translateX(0);opacity:1}21%{transform:translateX(33px)}30%{transform:translateX(66px)}39%{transform:translateX(99px)}48%,70%{transform:translateX(132px);opacity:1}80%,100%{transform:translateX(132px);opacity:0}}
-@keyframes lpStep{0%,11%{stroke:#f2f2f4;fill:var(--bg)}14%,62%{stroke:var(--lime);fill:rgba(231,255,0,.12)}72%,100%{stroke:#f2f2f4;fill:var(--bg)}}
+.lp-proc .s{fill:var(--bg)}
+.lp-proc .d{fill:var(--lime);stroke:none;animation:lpRun2 7s cubic-bezier(.5,0,.3,1) infinite}
+.lp-proc .nm{fill:var(--lime);stroke:none;font:500 8.5px/1 var(--sans);letter-spacing:.04em;opacity:0}
+@keyframes lpRun2{0%,4%{transform:none;opacity:0}8%,10%{transform:none;opacity:1}19%,22%{transform:translateX(33px)}31%,34%{transform:translateX(66px)}43%,46%{transform:translateX(99px)}55%,58%{transform:translateX(132px)}80%{transform:translateX(132px);opacity:1}88%,100%{transform:translateX(132px);opacity:0}}
+.lp-proc .s0{animation:lpS0 7s linear infinite}.lp-proc .n0{animation:lpN0 7s linear infinite}.cover.vis .pw0{animation:lpPW0 7s linear infinite}
+@keyframes lpS0{0%,9%{stroke:#f2f2f4;fill:var(--bg)}11%,82%{stroke:var(--lime);fill:rgba(231,255,0,.14)}90%,100%{stroke:#f2f2f4;fill:var(--bg)}}
+@keyframes lpN0{0%,9%{opacity:0}11%,19%{opacity:1}21%,100%{opacity:0}}
+@keyframes lpPW0{0%,9%{color:inherit}11%,19%{color:var(--lime)}21%,100%{color:inherit}}
+.lp-proc .s1{animation:lpS1 7s linear infinite}.lp-proc .n1{animation:lpN1 7s linear infinite}.cover.vis .pw1{animation:lpPW1 7s linear infinite}
+@keyframes lpS1{0%,21%{stroke:#f2f2f4;fill:var(--bg)}23%,82%{stroke:var(--lime);fill:rgba(231,255,0,.14)}90%,100%{stroke:#f2f2f4;fill:var(--bg)}}
+@keyframes lpN1{0%,21%{opacity:0}23%,31%{opacity:1}33%,100%{opacity:0}}
+@keyframes lpPW1{0%,21%{color:inherit}23%,31%{color:var(--lime)}33%,100%{color:inherit}}
+.lp-proc .s2{animation:lpS2 7s linear infinite}.lp-proc .n2{animation:lpN2 7s linear infinite}.cover.vis .pw2{animation:lpPW2 7s linear infinite}
+@keyframes lpS2{0%,33%{stroke:#f2f2f4;fill:var(--bg)}35%,82%{stroke:var(--lime);fill:rgba(231,255,0,.14)}90%,100%{stroke:#f2f2f4;fill:var(--bg)}}
+@keyframes lpN2{0%,33%{opacity:0}35%,43%{opacity:1}45%,100%{opacity:0}}
+@keyframes lpPW2{0%,33%{color:inherit}35%,43%{color:var(--lime)}45%,100%{color:inherit}}
+.lp-proc .s3{animation:lpS3 7s linear infinite}.lp-proc .n3{animation:lpN3 7s linear infinite}.cover.vis .pw3{animation:lpPW3 7s linear infinite}
+@keyframes lpS3{0%,45%{stroke:#f2f2f4;fill:var(--bg)}47%,82%{stroke:var(--lime);fill:rgba(231,255,0,.14)}90%,100%{stroke:#f2f2f4;fill:var(--bg)}}
+@keyframes lpN3{0%,45%{opacity:0}47%,55%{opacity:1}57%,100%{opacity:0}}
+@keyframes lpPW3{0%,45%{color:inherit}47%,55%{color:var(--lime)}57%,100%{color:inherit}}
+.lp-proc .s4{animation:lpS4 7s linear infinite}.lp-proc .n4{animation:lpN4 7s linear infinite}.cover.vis .pw4{animation:lpPW4 7s linear infinite}
+@keyframes lpS4{0%,57%{stroke:#f2f2f4;fill:var(--bg)}59%,82%{stroke:var(--lime);fill:rgba(231,255,0,.14)}90%,100%{stroke:#f2f2f4;fill:var(--bg)}}
+@keyframes lpN4{0%,57%{opacity:0}59%,80%{opacity:1}82%,100%{opacity:0}}
+@keyframes lpPW4{0%,57%{color:inherit}59%,80%{color:var(--lime)}82%,100%{color:inherit}}
 .cover:not(.vis) .lp *{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.lp *{animation:none!important}.lp-strat .tg{stroke-dashoffset:101}.lp-strat .q{stroke:var(--lime)}.lp-strat .ff{fill:var(--lime);stroke:var(--lime)}.lp-proc .s:last-of-type{stroke:var(--lime)}.lp-proc .d{transform:translateX(132px)}}
+.lp text{vector-effect:none}
+@media (prefers-reduced-motion:reduce){.lp *,.pillars .w{animation:none!important}.lp-team .spark{opacity:0}.lp-strat .tg{stroke-dashoffset:101}.lp-strat .q{stroke:var(--lime)}.lp-strat .ff{fill:var(--lime);stroke:var(--lime)}.lp-proc .s{stroke:var(--lime)}.lp-proc .d{transform:translateX(132px)}.lp-proc .n4{opacity:1}}
 /* second part: hands-on, then the portfolio */
 .pre{padding:clamp(56px,9vw,140px) var(--pad) 0}
 .sleeves{margin:0;color:#fff;font:400 clamp(24px,2.6vw,42px)/1.25 var(--serif);max-width:28ch}
@@ -335,9 +373,9 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
     </div>
   </div>
   <ul class="pillars">
-    <li><svg class="lp lp-team" viewBox="0 -5 160 58" aria-hidden="true"><rect class="m" style="--dx:-7px;--dy:-9px;--r:-14deg;--d:0.5s" x="2" y="12" width="24" height="24" rx="5"/><rect class="c" style="--dx:-12px;--dy:9px;--r:10deg;--d:0s" x="30" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:-2px;--dy:10px;--r:11deg;--d:0.35s" x="58" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:4px;--dy:-10px;--r:12deg;--d:0.55s" x="86" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:9px;--dy:8px;--r:-10deg;--d:0.7s" x="114" y="12" width="24" height="24" rx="5"/></svg><b>Teams</b><span>Building, hiring and mentoring cross-functional teams: design, motion, 3D, UI/UX.</span></li>
-    <li><svg class="lp lp-strat" viewBox="0 -10 160 58" aria-hidden="true"><path class="tg" pathLength="100" d="M58 34 C 40 34, 40 12, 56 10 C 74 8, 92 16, 88 28 C 84 40, 60 42, 52 30 C 44 18, 66 4, 80 12 C 94 20, 80 40, 66 36 C 52 32, 50 16, 64 18 C 78 20, 82 32, 70 32 C 60 32, 58 22, 70 24 C 98 28, 96 6, 76 6 C 56 6, 46 26, 62 40 C 78 50, 100 34, 92 22"/><path class="sp" pathLength="100" d="M2 44 H38 V35 H68 V26 H98 V17 H128 V8 H150"/><circle class="me" cx="8" cy="39" r="3.5"/><rect class="q q0" x="21" y="35" width="8" height="8" rx="2"/><rect class="q q1" x="51" y="26" width="8" height="8" rx="2"/><rect class="q q2" x="81" y="17" width="8" height="8" rx="2"/><rect class="q q3" x="111" y="8" width="8" height="8" rx="2"/><path class="fp" d="M144 8 V-6"/><path class="ff" d="M144 -6 L153 -2.5 L144 1 Z"/></svg><b>Strategy</b><span>Creative and visual strategy, from the business problem to one clear idea.</span></li>
-    <li><svg class="lp lp-proc" viewBox="0 -5 160 58" aria-hidden="true"><path class="ln" d="M10 24 H142"/><rect class="s" style="--k:0" x="2" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:1" x="35" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:2" x="68" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:3" x="101" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:4" x="134" y="16" width="16" height="16" rx="4"/><circle class="d" cx="10" cy="24" r="4"/></svg><b>Process</b><span>How work moves from brief to launch, with clients, agencies and production partners.</span></li>
+    <li><svg class="lp lp-team" viewBox="0 -5 160 58" aria-hidden="true"><rect class="slot" x="1" y="12" width="24" height="24" rx="6"/><rect class="slot" x="33" y="12" width="24" height="24" rx="6"/><rect class="slot" x="65" y="12" width="24" height="24" rx="6"/><rect class="slot" x="97" y="12" width="24" height="24" rx="6"/><rect class="slot" x="129" y="12" width="24" height="24" rx="6"/><rect class="h h0" x="3.0" y="14.0" width="20" height="20" rx="4.4"/><circle class="me" cx="45" cy="24" r="10.0"/><path class="h h2" d="M77 14.0 L87.5 32.5 L66.5 32.5 Z"/><path class="h h3" d="M109 13.0 L120.0 24 L109 35.0 L98.0 24 Z"/><path class="h h4" d="M141.0 13.5 L150.1 18.8 L150.1 29.2 L141.0 34.5 L131.9 29.2 L131.9 18.8 Z"/><circle class="spark" cx="45" cy="24" r="2.6"/></svg><b>Teams</b><span><i class="w tw1">Building</i>, <i class="w tw2">hiring</i> and <i class="w tw3">mentoring</i> cross-functional teams: design, motion, 3D, UI/UX.</span></li>
+    <li><svg class="lp lp-strat" viewBox="0 -10 160 58" aria-hidden="true"><path class="tg" pathLength="100" d="M58 34 C 40 34, 40 12, 56 10 C 74 8, 92 16, 88 28 C 84 40, 60 42, 52 30 C 44 18, 66 4, 80 12 C 94 20, 80 40, 66 36 C 52 32, 50 16, 64 18 C 78 20, 82 32, 70 32 C 60 32, 58 22, 70 24 C 98 28, 96 6, 76 6 C 56 6, 46 26, 62 40 C 78 50, 100 34, 92 22"/><path class="sp" pathLength="100" d="M2 44 H38 V35 H68 V26 H98 V17 H128 V8 H150"/><circle class="me" cx="8" cy="39" r="3.5"/><rect class="q q0" x="20.8" y="34.8" width="8.5" height="8.5" rx="1.9"/><path class="q q1" d="M55 25.75 L59.5 33.6 L50.5 33.6 Z"/><path class="q q2" d="M85 16.3 L89.7 21 L85 25.7 L80.3 21 Z"/><path class="q q3" d="M115.0 7.5 L118.9 9.8 L118.9 14.2 L115.0 16.5 L111.1 14.2 L111.1 9.8 Z"/><path class="fp" d="M144 8 V-6"/><path class="ff" d="M144 -6 L153 -2.5 L144 1 Z"/></svg><b>Strategy</b><span>Creative and visual strategy, from the business problem to one clear idea.</span></li>
+    <li><svg class="lp lp-proc" viewBox="0 -5 160 58" aria-hidden="true"><path class="ln" d="M10 20 H142"/><rect class="s s0" x="2" y="12" width="16" height="16" rx="4"/><rect class="s s1" x="35" y="12" width="16" height="16" rx="4"/><rect class="s s2" x="68" y="12" width="16" height="16" rx="4"/><rect class="s s3" x="101" y="12" width="16" height="16" rx="4"/><rect class="s s4" x="134" y="12" width="16" height="16" rx="4"/><circle class="d" cx="10" cy="20" r="4"/><text class="nm n0" x="2" y="45" text-anchor="start">Ideation</text><text class="nm n1" x="43" y="45" text-anchor="middle">Collaboration</text><text class="nm n2" x="76" y="45" text-anchor="middle">Execution</text><text class="nm n3" x="109" y="45" text-anchor="middle">Oversight</text><text class="nm n4" x="150" y="45" text-anchor="end">Delivery</text></svg><b>Process</b><span>From <i class="w pw0">ideation</i> and <i class="w pw1">collaboration</i>, through <i class="w pw2">execution</i> and <i class="w pw3">oversight</i>, to final <i class="w pw4">delivery</i>, with clients, agencies and production partners.</span></li>
   </ul>
 </header>
 
