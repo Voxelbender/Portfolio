@@ -35,9 +35,9 @@ img{display:block;max-width:100%;height:auto}
 .cover{position:relative;overflow:hidden;min-height:calc(100svh - 112px);padding:calc(var(--pad) * 1.1) var(--pad) clamp(36px,5vh,64px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(26px,3.6vh,48px)}
 .cover>*{position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.cover>.hero{position:absolute;z-index:0;right:0;bottom:0;height:100%;width:min(44%,88svh);pointer-events:none}
+.cover>.hero{position:absolute;z-index:0;right:0;bottom:0;height:100%;width:min(40%,84svh);pointer-events:none}
 .cover>.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(0deg,transparent 0,#000 20%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(0deg,transparent 0,#000 20%);mask-composite:intersect}
-@media (min-width:901px){.scroll{display:none}.head{max-width:min(60ch,54vw)}.pillars{max-width:min(1040px,60vw)}}
+@media (min-width:901px){.scroll{display:none}.head{max-width:min(60ch,54vw)}.pillars{max-width:min(1040px,56vw)}}
 .avatar{display:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}
 .logo{--lw:clamp(220px,30vw,460px);width:var(--lw);margin-left:calc(var(--lw) * -.0292);height:auto;color:#fff;display:block}
 .role{margin:12px 0 0;color:#fff;font-size:clamp(19px,1.6vw,25px);font-weight:400;line-height:1.3}
@@ -49,7 +49,7 @@ img{display:block;max-width:100%;height:auto}
 .pillars li{border-top:1px solid #3a3a40;padding-top:16px;font-size:clamp(15px,1.1vw,18px);line-height:1.45;color:#d6d6da;font-weight:400}
 .pillars b{display:block;color:var(--lime);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(13px,.95vw,15px);margin:14px 0 6px}
 /* pillar loops: thin white outlines, one lime accent, 6 s cycles offset in time */
-.lp{display:block;width:min(100%,200px);height:auto;overflow:visible;fill:none;stroke:#f2f2f4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lp{display:block;width:min(100%,250px);height:auto;overflow:visible;fill:none;stroke:#f2f2f4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .lp *{vector-effect:non-scaling-stroke}
 .lp-team rect{transform-box:fill-box;transform-origin:center;fill:var(--bg);animation:lpTeam 7s cubic-bezier(.45,0,.2,1) infinite;animation-delay:var(--d)}
 .lp-team .c{stroke:var(--lime);stroke-width:2.5}
@@ -90,7 +90,7 @@ img{display:block;max-width:100%;height:auto}
 .pre+main .index{padding-top:clamp(40px,5vw,80px)}
 .pf{margin:0;font:400 clamp(54px,9vw,156px)/1 var(--serif);letter-spacing:-.02em}
 .pf span{display:inline-block;background:var(--lime);color:#0a0a0b;padding:.04em .16em .1em;margin-left:0}
-@media (max-width:900px){.pillars{grid-template-columns:1fr;gap:26px}.lp{width:180px}}
+@media (max-width:900px){.pillars{grid-template-columns:1fr;gap:26px}.lp{width:220px}}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid #2c2c31;border-radius:999px;text-decoration:none;font-size:15px;font-weight:400;transition:border-color .2s,background .2s}
 .btn:hover{border-color:#5a5a60}
@@ -335,9 +335,9 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
     </div>
   </div>
   <ul class="pillars">
-    <li><svg class="lp lp-team" viewBox="0 -5 160 58" aria-hidden="true"><rect class="m" style="--dx:-7px;--dy:-9px;--r:-14deg;--d:0.5s" x="12" y="12" width="24" height="24" rx="5"/><rect class="c" style="--dx:-12px;--dy:9px;--r:10deg;--d:0s" x="40" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:-2px;--dy:10px;--r:11deg;--d:0.35s" x="68" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:4px;--dy:-10px;--r:12deg;--d:0.55s" x="96" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:9px;--dy:8px;--r:-10deg;--d:0.7s" x="124" y="12" width="24" height="24" rx="5"/></svg><b>Teams</b><span>Building, hiring and mentoring cross-functional teams: design, motion, 3D, UI/UX.</span></li>
-    <li><svg class="lp lp-strat" viewBox="0 -10 160 58" aria-hidden="true"><path class="tg" pathLength="100" d="M70 30 C 52 30, 46 14, 62 10 S 92 12, 86 28 S 58 40, 54 24 S 74 4, 88 16 S 82 40, 66 36 S 50 18, 64 16 S 84 24, 78 30"/><path class="sp" pathLength="100" d="M2 44 H38 V35 H68 V26 H98 V17 H128 V8 H150"/><circle class="me" cx="8" cy="39" r="3.5"/><rect class="q q0" x="21" y="35" width="8" height="8" rx="2"/><rect class="q q1" x="51" y="26" width="8" height="8" rx="2"/><rect class="q q2" x="81" y="17" width="8" height="8" rx="2"/><rect class="q q3" x="111" y="8" width="8" height="8" rx="2"/><path class="fp" d="M144 8 V-6"/><path class="ff" d="M144 -6 L153 -2.5 L144 1 Z"/></svg><b>Strategy</b><span>Creative and visual strategy, from the business problem to one clear idea.</span></li>
-    <li><svg class="lp lp-proc" viewBox="0 -5 160 58" aria-hidden="true"><path class="ln" d="M14 24 H146"/><rect class="s" style="--k:0" x="6" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:1" x="39" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:2" x="72" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:3" x="105" y="16" width="16" height="16" rx="4"/><rect class="s" style="--k:4" x="138" y="16" width="16" height="16" rx="4"/><circle class="d" cx="14" cy="24" r="4"/></svg><b>Process</b><span>How work moves from brief to launch, with clients, agencies and production partners.</span></li>
+    <li><svg class="lp lp-team" viewBox="0 -5 160 58" aria-hidden="true"><rect class="m" style="--dx:-7px;--dy:-9px;--r:-14deg;--d:0.5s" x="2" y="12" width="24" height="24" rx="5"/><rect class="c" style="--dx:-12px;--dy:9px;--r:10deg;--d:0s" x="30" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:-2px;--dy:10px;--r:11deg;--d:0.35s" x="58" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:4px;--dy:-10px;--r:12deg;--d:0.55s" x="86" y="12" width="24" height="24" rx="5"/><rect class="m" style="--dx:9px;--dy:8px;--r:-10deg;--d:0.7s" x="114" y="12" width="24" height="24" rx="5"/></svg><b>Teams</b><span>Building, hiring and mentoring cross-functional teams: design, motion, 3D, UI/UX.</span></li>
+    <li><svg class="lp lp-strat" viewBox="0 -10 160 58" aria-hidden="true"><path class="tg" pathLength="100" d="M58 34 C 40 34, 40 12, 56 10 C 74 8, 92 16, 88 28 C 84 40, 60 42, 52 30 C 44 18, 66 4, 80 12 C 94 20, 80 40, 66 36 C 52 32, 50 16, 64 18 C 78 20, 82 32, 70 32 C 60 32, 58 22, 70 24 C 98 28, 96 6, 76 6 C 56 6, 46 26, 62 40 C 78 50, 100 34, 92 22"/><path class="sp" pathLength="100" d="M2 44 H38 V35 H68 V26 H98 V17 H128 V8 H150"/><circle class="me" cx="8" cy="39" r="3.5"/><rect class="q q0" x="21" y="35" width="8" height="8" rx="2"/><rect class="q q1" x="51" y="26" width="8" height="8" rx="2"/><rect class="q q2" x="81" y="17" width="8" height="8" rx="2"/><rect class="q q3" x="111" y="8" width="8" height="8" rx="2"/><path class="fp" d="M144 8 V-6"/><path class="ff" d="M144 -6 L153 -2.5 L144 1 Z"/></svg><b>Strategy</b><span>Creative and visual strategy, from the business problem to one clear idea.</span></li>
+    <li><svg class="lp lp-proc" viewBox="0 -5 160 58" aria-hidden="true"><path class="ln" d="M10 24 H142"/><rect class="s" style="--k:0" x="2" y="16" width="16" height="16" rx="0"/><rect class="s" style="--k:1" x="35" y="16" width="16" height="16" rx="0"/><rect class="s" style="--k:2" x="68" y="16" width="16" height="16" rx="0"/><rect class="s" style="--k:3" x="101" y="16" width="16" height="16" rx="0"/><rect class="s" style="--k:4" x="134" y="16" width="16" height="16" rx="0"/><circle class="d" cx="10" cy="24" r="4"/></svg><b>Process</b><span>How work moves from brief to launch, with clients, agencies and production partners.</span></li>
   </ul>
 </header>
 
