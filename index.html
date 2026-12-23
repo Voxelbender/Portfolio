@@ -147,9 +147,9 @@ img{display:block;max-width:100%;height:auto}
  .case dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,3.4vw,56px)}
  .case dl:not(:has(.f-thinking)){grid-template-columns:repeat(2,minmax(0,1fr))}
  .case .f-did,.case .f-outcome{grid-column:1/-1}
- .case .f-did dd{max-width:78ch}
  .case .f dd{max-width:62ch}
- .case .f-did dd{max-width:80ch}
+ .case .f-did dd,.case .f-outcome dd{max-width:none}
+ .case .f-did dd{font-size:17px}
 }
 .media .row{width:100%;margin-inline:auto}
 @media (min-width:901px){
@@ -169,7 +169,8 @@ dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)
 dd{margin:0;font-size:16px;line-height:1.62;color:#d6d6da}
 .f-outcome dd,.f-role dd{color:#fff;font-weight:400}
 .case .f-outcome{margin-top:8px;padding:18px 0 4px;border-top:1px solid #3a3a40}
-.case .f-outcome dd{font-size:17px}
+.case .f-outcome dd{font-size:17px;color:var(--lime)}
+.case .f-outcome .hl{color:#fff}
 .f-outcome dt,.f-role dt{color:var(--lime)}
 .hl{color:var(--lime);font-weight:500}
 .tags{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px}
