@@ -206,20 +206,15 @@ img{display:block;max-width:100%;height:auto}
 :is(.card,.tile):hover .frame::before,:is(.card,.tile):hover .frame::after{opacity:1;transition:none}
 .wave .frame::before{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) -.32s both}
 .wave .frame::after{animation:pxw 1.3s cubic-bezier(.4,0,.3,1) -.16s both}
-/* 1 px outline: two lines leave the bottom-right corner as the wave enters at the top left and meet there as it leaves.
-   Same clock and easing as the wave; the offsets make the visible part of both begin and end together */
-.edge{position:absolute;inset:0;z-index:2;width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;pointer-events:none;opacity:0;transition:opacity .25s ease-out}
-.edge path{stroke-dasharray:3 9;stroke-dashoffset:3.31}
-.edge .li{stroke:var(--lime)}
+/* 1 px outline: a border lit by a slanted band of light that crosses the card from bottom right to top left, against the wave
+   and on the same clock. White front, lime behind, soft tail, so the whole outline is never lit at once */
+.edge{position:absolute;inset:0;z-index:2;border:1px solid transparent;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease-out;
+  background:linear-gradient(to top left,transparent 34.8%,var(--lime) 46%,#fff 50%,#fff 54.2%,transparent 54.7%) 0 0/310% 310% no-repeat border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
 :is(.card,.tile):hover .edge{opacity:1;transition:none}
-.wave .edge path{animation:edge 1.3s cubic-bezier(.4,0,.3,1) -.32s both}
-.wave .edge .li{animation-delay:-.16s}
-@keyframes edge{0%{stroke-dashoffset:3.31}100%{stroke-dashoffset:1.91}}
+.wave .edge{animation:edge 1.3s cubic-bezier(.4,0,.3,1) -.32s both}
+@keyframes edge{to{background-position:100% 100%}}
 @keyframes pxw{0%{-webkit-mask-position:66% 66%;mask-position:66% 66%}100%{-webkit-mask-position:6% 6%;mask-position:6% 6%}}
-}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
-.frame{position:relative}
-:is(.card,.tile):hover .frame::after{content:"";position:absolute;inset:0;border:1px solid var(--lime);border-radius:inherit;pointer-events:none}
 }
 .frame{aspect-ratio:4/3;overflow:hidden;background:#141416;border-radius:6px}
 .thumb{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
@@ -260,7 +255,6 @@ dt{display:flex;align-items:center;gap:10px;font-size:var(--t-sm);letter-spacing
 dd{margin:0;line-height:1.62;color:#d6d6da}
 .f-outcome dd,.f-role dd{color:#fff;font-weight:400}
 .case .f-outcome{margin-top:8px;padding:18px 0 4px;border-top:1px solid #3a3a40}
-.case .f-outcome dd{color:var(--lime)}
 .f-outcome dt,.f-role dt{color:var(--lime)}
 .f-brief dt{color:var(--blue)}
 .f-thinking dt{color:var(--pink)}
@@ -1063,18 +1057,10 @@ if(rm&&smil&&smil.pauseAnimations){smil.pauseAnimations();smil.setCurrentTime(6.
 $('.rx',rail).onclick=()=>{if(curCase)setOpen(curCase,false,true)};
 function step(d){const i=curCase?cases.indexOf(curCase):-1;const t=cases[Math.max(0,Math.min(cases.length-1,i+d))];if(t)t.scrollIntoView({block:'start'});}
 $('.rp',rail).onclick=()=>step(-1);$('.rnx',rail).onclick=()=>step(1);
-// hover wave and outline: restart on every entry, fade on leave
-if(!rm&&matchMedia('(hover:hover) and (pointer:fine)').matches)[...cards,...tiles].forEach(c=>{let t=0;
-  c.addEventListener('pointerenter',()=>{clearTimeout(t);drawEdge($('.frame',c));c.classList.remove('wave');void c.offsetWidth;c.classList.add('wave')});
+// hover wave and outline: one pass, restart on every entry, fade on leave
+if(!rm&&matchMedia('(hover:hover) and (pointer:fine)').matches)[...cards,...tiles].forEach(c=>{let t=0;$('.frame',c).insertAdjacentHTML('beforeend','<i class="edge"></i>');
+  c.addEventListener('pointerenter',()=>{clearTimeout(t);c.classList.remove('wave');void c.offsetWidth;c.classList.add('wave')});
   c.addEventListener('pointerleave',()=>{t=setTimeout(()=>c.classList.remove('wave'),300)})});
-// the outline follows the rounded corners and sits on whole screen pixels, so it stays a crisp 1 px at any card size
-function drawEdge(f){let g=$('.edge',f);
-  if(!g){f.insertAdjacentHTML('beforeend','<svg class="edge" aria-hidden="true">'+'<path pathLength="1"/>'.repeat(2)+'<path class="li" pathLength="1"/>'.repeat(2)+'</svg>');g=$('.edge',f)}
-  const b=f.getBoundingClientRect(),d=devicePixelRatio,px=v=>Math.round(v*d)/d,l=.5,t=.5,r=px(b.right)-px(b.left)-.5,m=px(b.bottom)-px(b.top)-.5,
-    R=parseFloat(getComputedStyle(f).borderTopLeftRadius)-.5,q=R*(1-Math.SQRT1_2),a=`A${R} ${R} 0 0 `,
-    from=`M${r-q} ${m-q}`,to=`${l+q} ${t+q}`,
-    left=`${from}${a}1 ${r-R} ${m}H${l+R}${a}1 ${l} ${m-R}V${t+R}${a}1 ${to}`,up=`${from}${a}0 ${r} ${m-R}V${t+R}${a}0 ${r-R} ${t}H${l+R}${a}0 ${to}`;
-  $$('path',g).forEach((p,i)=>p.setAttribute('d',i%2?up:left))}
 // a card from the grid opens its case expanded: the reader already chose it
 cards.forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.classList.contains('case'))setOpen(t,true,false)}));
 // the address bar always stays the plain portfolio address: every link opens at the top
