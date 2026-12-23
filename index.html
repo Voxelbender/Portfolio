@@ -990,7 +990,9 @@ function setOpen(sec,on,back){sec.classList.toggle('open',on);$('.more-b',sec).s
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 cases.forEach(sec=>$('.more-b',sec).addEventListener('click',()=>{const on=!sec.classList.contains('open');
   if(on&&!rm){sec.classList.add('opening');setTimeout(()=>{sec.classList.remove('opening');setOpen(sec,true,true)},160)}else setOpen(sec,on,true)}));
-const smil=$('.lp-strat');const rmS=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const smil=$('.lp-strat');
+// the thread scales with the drawing (its dash maths needs it), so match its on-screen width to the other loops' 1.5 px
+if(smil){const th=$('.th',smil),fit=()=>{const w=smil.getBoundingClientRect().width;if(w)th.style.strokeWidth=(1.5*160/w).toFixed(3)};fit();addEventListener('resize',fit)}const rmS=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(smil&&smil.pauseAnimations){if(rmS){smil.pauseAnimations();smil.setCurrentTime(6.40)}}
 if('IntersectionObserver' in window){const cio=new IntersectionObserver(es=>es.forEach(x=>{x.target.classList.toggle('vis',x.isIntersecting);if(smil&&!rmS){x.isIntersecting?smil.unpauseAnimations():smil.pauseAnimations()}}));cio.observe($('.cover'))}else $('.cover').classList.add('vis');
 if('IntersectionObserver' in window){const vio=new IntersectionObserver(es=>es.forEach(x=>x.target.parentNode.classList.toggle('vis',x.isIntersecting)),{threshold:0});cases.forEach(c=>vio.observe($('.more-bar',c)))}
