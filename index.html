@@ -72,7 +72,7 @@ img{display:block;max-width:100%;height:auto}
 .more-b:hover .lbl,.more-b:focus-visible .lbl{color:var(--lime);border-color:var(--lime)}
 .more-b:hover .o::after{transform:translateY(3px)}
 .more-b:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
-.flow{position:relative;display:block;width:min(440px,100%);height:44px;overflow:hidden;transition:opacity .16s,transform .16s}
+.flow{position:relative;display:block;width:min(500px,100%);height:54px;overflow:hidden;transition:opacity .16s,transform .16s}
 .flow i{position:absolute;left:50%;top:50%;box-sizing:border-box;border-radius:2px;will-change:transform}
 .case.opening .flow{opacity:0;transform:scaleX(.6)}
 .js .case.open .flow{display:none}
@@ -900,12 +900,12 @@ cases.forEach(sec=>$('.more-b',sec).addEventListener('click',()=>{const on=!sec.
 if('IntersectionObserver' in window){const vio=new IntersectionObserver(es=>es.forEach(x=>x.target.parentNode.classList.toggle('vis',x.isIntersecting)),{threshold:0});cases.forEach(c=>vio.observe($('.more-bar',c)))}
 
 // "See full case" flow: a row of bars that turn into a lime-outlined card in the middle and step left to right
-(function(){const N=31,HALF=15.5,CW=40,CH=40,BW=3,BH=28,P=10,TURN=3.2;
+(function(){const N=31,HALF=15.5,CW=48,CH=48,BW=3,BH=34,P=11,TURN=3.2;
  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const flows=$$('.flow');flows.forEach(f=>{for(let k=0;k<N;k++)f.appendChild(document.createElement('i'))});
  const lerp=(a,b,t)=>a+(b-a)*t, sm=t=>t*t*(3-2*t);
  const tw=a=>Math.pow(Math.min(a/TURN,1),.62);                      /* 0 facing us, 1 edge-on */
- const wid=a=>lerp(CW,BW,tw(a)), hei=a=>lerp(CH,BH,tw(a));
+ const wid=a=>lerp(CW,BW,tw(a))-(a>4?Math.min(1,(a-4)/(HALF-5))*1.8:0), hei=a=>lerp(CH,BH,tw(a));
  /* centre-to-centre spacing grows with the widths of neighbours: integrate it */
  const pos=a=>{let x=0;const n=Math.max(1,Math.ceil(a*8)),d=a/n;for(let j=0;j<n;j++){const u=(j+.5)*d;x+=d*(P+ (wid(u)-BW)*.92)}return x};
  const bg='10,10,11';
@@ -917,7 +917,7 @@ if('IntersectionObserver' in window){const vio=new IntersectionObserver(es=>es.f
    const e=is[k].style;e.width=w.toFixed(2)+'px';e.height=h.toFixed(2)+'px';e.transform='translate('+(x-w/2).toFixed(2)+'px,'+(-h/2).toFixed(2)+'px)';e.opacity=op.toFixed(3);
    e.zIndex=String(100-Math.round(a*10));
    e.background='rgb('+Math.round(lerp(10,242,fillW))+','+Math.round(lerp(10,242,fillW))+','+Math.round(lerp(11,244,fillW))+')';
-   e.border='1.5px solid rgb('+r+','+g+','+b+')';e.borderRadius=lerp(7,1.5,t).toFixed(2)+'px'}}
+   e.border=Math.min(lerp(1.5,3,lime),w/2).toFixed(2)+'px solid rgb('+r+','+g+','+b+')';e.borderRadius=lerp(7,1.5,t).toFixed(2)+'px'}}
  const ease=t=>{const c=1.25;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
  const STEP=420,GAPMS=160,PAUSE=2100,CYC=3*STEP+2*GAPMS+PAUSE;
  function offAt(ms){const c=Math.floor(ms/CYC),r=ms%CYC;let n=0,o=0;for(let j=0;j<3;j++){const s0=j*(STEP+GAPMS);if(r>=s0+STEP)n++;else if(r>=s0){o=ease((r-s0)/STEP);break}}return c*3+n+o}
