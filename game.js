@@ -14,6 +14,8 @@
   const noteText = note && note.data;
   const links = 'https://www.linkedin.com/in/valerii-ilnitskii/\nhttps://www.behance.net/voxelbender\nhttps://voxelbender.github.io/Portfolio/Valerii_Ilnitskii_CV.pdf';
 
+  const log = document.currentScript?.log || console.log; // the page kept it before any extension could silence it
+
   let game = null, next = 0;
 
   /* rules */
@@ -113,10 +115,18 @@
     }
     return [text, styles];
   };
+  // no console.clear() between frames: it blinks, and leaves an empty Console if the next line is late or lost.
+  // Each frame pushes the last one out of sight instead.
+  let frames = 0;
+  const tidy = () => { if (frames > 150) { frames = 0; console.clear(); } };
+  const print = (text, ...styles) => {
+    frames++;
+    log('%c \n' + text, `padding:${Math.max(900, outerHeight)}px 0 0;font:1px/1px ${mono}`, ...styles);
+  };
   const show = (title, help, after = '', wave = false) => {
     const [text, styles] = inColour(wave);
-    console.clear();
-    console.log('%c' + title + '%c\n' + help + '\n' + text + '%c\n' + after, plate, plain, ...styles, plain);
+    tidy();
+    print('%c' + title + '%c\n' + help + '\n' + text + '%c\n' + after, plate, plain, ...styles, plain);
     if (note) note.data = '\n\n' + asCode() + '\n\n    ' + (title + (after || '\n\nPush the loose bricks into the gaps,\nthen take the last gap yourself.\nZ back, R restart, Esc quit. Steps: ' + game.steps)).replace(/\n(?=.)/g, '\n    ') + '\n\n';
   };
   const draw = () => game.tower ? drawTower() : show(
@@ -136,7 +146,7 @@
     try { const b = Math.max(n, +localStorage.getItem('under-the-hood') || 0); if (n) localStorage.setItem('under-the-hood', b); return b; } catch { return n; }
   };
   const newTower = () => {
-    const g = { tower: [{ x: 16, w: full, look: 'wall' }], lost: null, streak: 0, frames: 0, over: 0 };
+    const g = { tower: [{ x: 16, w: full, look: 'wall' }], lost: null, streak: 0, over: 0 };
     slide(g);
     return g;
   };
@@ -174,7 +184,7 @@
     g.tower.push({ x: Math.max(x, top.x), w: w + grown, look: off ? 'wall' : 'good' });
     g.lost = off ? { x: off > 0 ? top.x + top.w : x, w: Math.abs(off), fall: 0 } : null;
     clearTimeout(clock);
-    if (g.frames > 150) { g.frames = 0; console.clear(); }
+    tidy();
     slide(g);
     tick();
   };
@@ -184,7 +194,7 @@
     game.lost = { x, w: game.me.w, fall: 3 };
     drawTower();
   };
-  const startTower = () => { clearTimeout(clock); game = newTower(); console.clear(); if (sheet) drawTower(); else tick(); };
+  const startTower = () => { clearTimeout(clock); game = newTower(); if (sheet) drawTower(); else tick(); };
 
   const towerGrid = () => {
     const { tower, me, lost, over } = game;
@@ -235,11 +245,7 @@
     const title = g.over ? (n && n === top ? 'Your best wall: ' : 'It fell. Height: ') + n : sheet ? 'Click the page once, then press Space' : 'Height ' + n + (g.streak > 1 ? '   clean x' + g.streak : '');
     const record = top && !(g.over && n === top) ? 'Best: ' + top + '. ' : '';
     const help = g.over ? record + 'Space builds again, Esc gives the keys back.' : 'Space drops the brick. What hangs over is lost. R start over, Esc quit. ' + record;
-    // no console.clear() between frames, it blinks: each frame pushes the last one out of sight
-    const push = `padding:${Math.max(900, outerHeight)}px 0 0;font:1px/1px ${mono}`;
-    if (g.over) console.clear();
-    g.frames++;
-    console.log((g.over ? '' : '%c \n') + '%c' + title + '%c\n' + help + '\n\n' + text + '%c' + (g.over ? '\n\nThe mess never ends. Keep building.\n\n' + links : ''), ...(g.over ? [] : [push]), plate, plain, ...styles, plain);
+    print('%c' + title + '%c\n' + help + '\n\n' + text + '%c' + (g.over ? '\n\nThe mess never ends. Keep building.\n\n' + links : ''), plate, plain, ...styles, plain);
     if (note) note.data = '\n\n' + code + '\n    ' + title + '\n    ' + help + '\n\n';
   };
 
@@ -340,8 +346,9 @@
     game = null;
     giveBack();
     if (note) note.data = noteText;
+    frames = 0;
     console.clear();
-    console.log('%cThe keys are yours again.%c\nThe mess will wait. play() brings it back, stack() never ends.', plate, plain);
+    log('%cThe keys are yours again.%c\nThe mess will wait. play() brings it back, stack() never ends.', plate, plain);
   };
   const win = () => {
     const { steps } = game;
@@ -358,7 +365,7 @@
     clearPage();
     game = make();
     borrow();
-    const first = () => { if (game.tower) console.clear(); if (game.tower && !sheet) tick(); else draw(); };
+    const first = () => game.tower && !sheet ? tick() : draw();
     if (chosen) { showBar(); return first(); }
     cover();
     setTimeout(() => game && first(), 60); // after the Console has printed its own "undefined"
