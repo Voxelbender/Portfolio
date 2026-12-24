@@ -1,4 +1,31 @@
 <!doctype html>
+<!--
+
+               ▄ ▄
+              [YOU]
+               ▄ ▄       ▄ ▄  ▄ ▄
+              /░░░/     /░░░//░░░/
+          ▄ ▄       ▄ ▄       ▄ ▄       ▄ ▄
+         [▒▒▒]└ ─ ┘[▒▒▒]└ ─ ┘[▒▒▒]└ ─ ┘[▒▒▒]
+          ▄ ▄  ▄ ▄  ▄ ▄  ▄ ▄  ▄ ▄  ▄ ▄
+         [▒▒▒][▒▒▒][▒▒▒][▒▒▒][▒▒▒][▒▒▒]└ ─ ┘
+          ▄ ▄  ▄ ▄  ▄ ▄  ▄ ▄  ▄ ▄  ▄ ▄  ▄ ▄
+         [▒▒▒][▒▒▒][▒▒▒][▒▒▒][▒▒▒][▒▒▒][▒▒▒]
+
+    You look under the hood. So do I.
+    Every mess has a structure. This one is waiting for you.
+
+    Lost? So was the author. The way to the game:
+
+    [ Elements ]  👉 👉 👉  [ 🟨 Console 🟨 ]  up there, among the tabs
+                            (in Chrome: Ctrl+Shift+J, on a Mac Cmd+Option+J)
+
+    Click beside the > sign, type  play()  and press Enter.
+
+    Rather stay here? Add  #play  to the end of the page address,
+    press Enter, and watch this wall move.
+
+-->
 <html lang="en">
 <head>
 <script>document.documentElement.classList.add("js")</script>
@@ -458,6 +485,7 @@ dt .ic{color:#cfcfd3}
 </style>
 </head>
 <body>
+<lost-so-was-the-author 👆="up there, the tab called Console" type="play()" 🟨></lost-so-was-the-author>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <linearGradient id="g-thread" gradientUnits="userSpaceOnUse" x1="11.2" y1="11.3" x2="14.4" y2="18.2"><stop stop-color="#ff0080"/><stop offset="1" stop-color="#cfcfd3"/></linearGradient>
   <symbol id="i-brief" viewBox="0.50 0 16.50 20"><path class="ic-sheet" d="M11.5 1.75H2.75a1.5 1.5 0 0 0-1.5 1.5v13.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V6.5zM11.5 1.75V6.5h4.75"/><path d="M5 10.5h7.5M5 14.25h4.25"/></symbol>
@@ -1064,6 +1092,16 @@ dt .ic{color:#cfcfd3}
   <button class="nx" aria-label="Next">›</button>
 </dialog>
 
+<script>
+/* The way into the game: play() and stack() fetch game.js on the first call. Until then nothing is loaded or listening for keys. */
+(()=>{
+  const open=name=>()=>{const s=document.createElement('script');s.src='game.js';s.onload=()=>window[name]();document.head.append(s)};
+  window.play=open('play');window.stack=open('stack');
+  const byAddress=()=>{const name={'#play':'play','#stack':'stack'}[location.hash];if(!name)return;history.replaceState(null,'',location.pathname+location.search);window[name]()};
+  addEventListener('hashchange',byAddress);byAddress();
+  console.log('%cYou look under the hood. So do I.%c\nThere is a small mess in here. Type  play()  and press Enter.','background:#e7ff00;color:#0a0a0b;padding:2px 8px;font:700 15px/1.6 Consolas,Menlo,monospace','font:13px/1.6 Consolas,Menlo,monospace');
+})();
+</script>
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
