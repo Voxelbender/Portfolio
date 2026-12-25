@@ -117,9 +117,10 @@
   };
   // no console.clear() between frames: it blinks, and leaves an empty Console if the next line is late or lost.
   // Each frame pushes the last one out of sight instead.
-  let frames = 0;
+  let frames = 0, mirror = 0;
   const tidy = () => { if (frames > 150) { frames = 0; console.clear(); } };
   const print = (text, ...styles) => {
+    clearInterval(mirror);
     frames++;
     log('%c \n' + text, `padding:${Math.max(900, outerHeight)}px 0 0;font:1px/1px ${mono}`, ...styles);
   };
@@ -249,6 +250,66 @@
     if (note) note.data = '\n\n' + code + '\n    ' + title + '\n    ' + help + '\n\n';
   };
 
+  /* the opening: a loop of characters. A mess gathers into a wall, the last brick closes it, a wave runs across, all of it drifts apart again.
+     Every value repeats after `loop` seconds, so the end meets the start. */
+  const cols = 64, rows = 21, loop = 13;
+  const glyphs = (() => {
+    let seed = 11;
+    const any = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const list = [], long = 9;
+    for (let r = 0; r < 7; r++) for (let b = 0; b < (r % 2 ? 5 : 6); b++) { // rows count from the ground, every second one is shifted by half a brick
+      const x0 = 5 + b * long + (r % 2 ? 4 : 0), y0 = 15 - r * 2, last = r === 3 && b === 2;
+      [' (_) (_) ', '[=======]', '[#######]'].forEach((line, l) => [...line].forEach((c, n) => {
+        if (c === ' ' || (l === 0 && r < 6)) return;
+        list.push({ c, x: x0 + n, y: y0 + l, last, l });
+      }));
+    }
+    return list.map(g => {
+      const out = Math.sqrt(any()) * 1.02, turn = any() * 6.283;
+      return { ...g, out, turn, laps: any() < .8 ? 1 : 2, sway: any() * 6.283, dim: .22 + any() * .6, late: any() };
+    });
+  })();
+  const ease = v => (v = Math.max(0, Math.min(1, v)), v * v * v * (v * (v * 6 - 15) + 10));
+  const rise = g => g.last ? 6.3 + g.late * .25 : 3.1 + (17 - g.y) / 15 * 1.7 + g.late * .7; // when it starts to fly home
+  const leave = g => 10 + (g.x / cols + g.y / rows) * .8 + g.late * .5;
+  const home = (g, t) => ease((t - rise(g)) / 1.5) - ease((t - leave(g)) / 1.9);
+  const where = (g, t) => {
+    const w = t / loop * 6.283, a = g.turn + w * g.laps, k = home(g, t);
+    const breathe = g.out * (1 + .16 * Math.sin(w * 2 + g.sway));
+    const x = cols / 2 + Math.cos(a) * breathe * cols * .4 + 2 * Math.sin(w * 3 + g.sway);
+    const y = rows / 2 + Math.sin(a + .5 * Math.sin(w + g.sway)) * breathe * rows * .4;
+    return [x + (g.x + .5 - x) * k, y + (g.y + .5 - y) * k];
+  };
+  const film = () => {
+    const keys = 53, at = [...Array(keys)].map((_, n) => n / (keys - 1) * loop);
+    const f = v => +v.toFixed(3);
+    const body = glyphs.map(g => {
+      const path = at.map(t => { const [x, y] = where(g, t % loop); return Math.round(x * 10) + ',' + Math.round(y * 20); }).join(';');
+      const hit = 8.05 + (Math.abs(g.x - 31) * .5 + Math.abs(g.y - 10.5)) * .045; // the wave starts at the last brick
+      const own = g.last ? '#e7ff00' : g.l === 2 ? '#6d6d78' : '#c9c9d2';
+      const wave = `<animate attributeName='fill' dur='${loop}s' repeatCount='indefinite' keyTimes='0;${[hit, hit + .12, hit + .34, hit + .8].map(v => f(v / loop)).join(';')};1' values='${own};${own};#fff;#e7ff00;${own};${own}'/>`;
+      const fade = `<animate attributeName='opacity' dur='${loop}s' repeatCount='indefinite' keyTimes='0;${[rise(g), rise(g) + 1.4, leave(g), leave(g) + 1.7].map(v => f(v / loop)).join(';')};1' values='${[g.dim, g.dim, 1, 1, g.dim, g.dim].map(v => g.last ? 1 : f(v)).join(';')}'/>`;
+      return `<text fill='${own}'>${g.c}<animateTransform attributeName='transform' type='translate' dur='${loop}s' repeatCount='indefinite' values='${path}'/>${wave}${g.last ? '' : fade}</text>`;
+    }).join('');
+    return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${cols * 10} ${rows * 20}' font-family='Consolas,Menlo,monospace' font-weight='700' font-size='17' text-anchor='middle'><rect width='100%' height='100%' fill='${floor}'/>${body}</svg>`;
+  };
+  const asLetters = t => {
+    const grid = [...Array(rows)].map(() => Array(cols).fill(' '));
+    for (const g of glyphs) { const [x, y] = where(g, t % loop); if (grid[y | 0]?.[x | 0] === ' ' || g.last) (grid[y | 0] || [])[x | 0] = g.c; }
+    return grid.map(l => ('    ' + l.join('')).trimEnd()).join('\n');
+  };
+  const intro = () => {
+    // other browsers may not show pictures in their Console, and some people prefer no motion: they get the wall itself
+    if (!/Chrome\//.test(navigator.userAgent) || matchMedia('(prefers-reduced-motion: reduce)').matches) return draw();
+    const panel = outerWidth - innerWidth, wide = Math.round(Math.max(300, Math.min(900, outerHeight * .8, panel > 150 ? panel - 60 : 640)));
+    const picture = `display:inline-block;font:1px/1px ${mono};padding:${Math.round(wide * rows * 2 / cols)}px ${wide >> 1}px 0 ${wide >> 1}px;background:url("data:image/svg+xml,${film().replace(/[#%<>]/g, encodeURIComponent)}") 0 0/100% 100%`;
+    print('%c %c\n\n%cNow pick a game on the page%c\nPuzzle or Endless tower. Esc quits.', picture, plain, plate, plain);
+    const from = Date.now();
+    const copy = () => { if (note) note.data = '\n\n' + asLetters((Date.now() - from) / 1000) + '\n\n    Now pick a game on the page: Puzzle or Endless tower. Esc quits.\n\n'; };
+    copy();
+    mirror = setInterval(copy, 120);
+  };
+
   /* the page: a sheet with both games to choose from. It also catches the first click, so nothing opens by accident.
      While a game runs it shrinks to a small bar at the top. */
   let sheet = null, bar = null;
@@ -305,6 +366,7 @@
   };
   const away = () => {
     if (game.over) return quit();
+    if (sheet) return; // already waiting: the loop goes on
     clearTimeout(clock);
     cover();
     draw();
@@ -335,6 +397,7 @@
   };
   const giveBack = () => {
     clearTimeout(clock);
+    clearInterval(mirror);
     removeEventListener('keydown', press, true);
     removeEventListener('blur', away);
     typed.splice(0).forEach(k => delete window[k]);
@@ -365,10 +428,9 @@
     clearPage();
     game = make();
     borrow();
-    const first = () => game.tower && !sheet ? tick() : draw();
-    if (chosen) { showBar(); return first(); }
+    if (chosen) { showBar(); return game.tower ? tick() : draw(); }
     cover();
-    setTimeout(() => game && first(), 60); // after the Console has printed its own "undefined"
+    setTimeout(() => game && intro(), 60); // after the Console has printed its own "undefined"
   };
   window.play = () => start(() => load(next));
   window.stack = () => start(newTower);
